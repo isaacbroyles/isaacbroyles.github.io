@@ -49,4 +49,5 @@ The project uses the `git-workflow` plugin (the `git-workflow:github-flow` skill
 
 - `_config.yml` holds site metadata, social links, SEO/Twitter config, and the Google Analytics 4 ID. GA (gtag, `google_analytics_ga`) is only emitted when `jekyll.environment == 'production'` (see `_includes/google-analytics.html`), which the Pages workflow sets via `JEKYLL_ENV: production`.
 - Site customization hooks: `_includes/custom-head.html`, `custom-foot.html`, `custom-nav-links.html`, `custom-icon-links.html`.
+- `last_modified_at` comes from git history via `jekyll-last-modified-at`, so both workflows check out with `fetch-depth: 0`. A hand-written `last_modified_at` in front matter overrides it.
 - `.well-known/` is explicitly included in the build via `include:` in `_config.yml` (Keybase verification); `CNAME` sets the custom domain.

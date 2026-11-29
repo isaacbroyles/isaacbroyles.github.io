@@ -79,7 +79,7 @@ Findings:
 For each plugin: add it to the Gemfile `:jekyll_plugins` group and `_config.yml` `plugins:`, run `bundle lock --add-platform` if needed, and update CLAUDE.md.
 
 - [x] **T3.1 Add `jekyll-redirect-from`** (prerequisite for T1.4).
-- [ ] **T3.2 Add `jekyll-last-modified-at`** and set `fetch-depth: 0` in both workflows; remove hand-written `last_modified_at` values or keep them as overrides.
+- [x] **T3.2 Add `jekyll-last-modified-at`** and set `fetch-depth: 0` in both workflows; remove hand-written `last_modified_at` values or keep them as overrides.
 
 ## Phase 4: Look and feel
 
