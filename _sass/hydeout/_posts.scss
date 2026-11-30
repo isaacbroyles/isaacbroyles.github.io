@@ -7,7 +7,7 @@
 
 article + *, .post-body ~ section, .post-body ~ nav.series, .post-body ~ nav.post-nav {
   padding-top: $section-spacing;
-  border-top: 1px solid $border-color;
+  border-top: 1px solid var(--border-color);
   margin-top: $section-spacing;
 
   > h2:first-child, > h3:first-child {
@@ -27,7 +27,7 @@ article + *, .post-body ~ section, .post-body ~ nav.series, .post-body ~ nav.pos
 .page-title,
 .post-title,
 .post-title a {
-  color: $heading-color;
+  color: var(--heading-color);
 }
 .page-title,
 .post-title {
@@ -43,7 +43,7 @@ h2.post-title, h2.page-title {
 .post-meta {
   margin-top: -.5rem;
   margin-bottom: 1rem;
-  color: $body-muted;
+  color: var(--muted);
 }
 
 .post-tags a {
@@ -74,12 +74,12 @@ h2.post-title, h2.page-title {
   li {
     small {
       font-size: 75%;
-      color: #999;
+      color: var(--subtle);
       white-space: nowrap;
     }
 
     a:hover {
-      color: $link-color;
+      color: var(--link-color);
       text-decoration: none;
 
       small {
@@ -109,7 +109,7 @@ h3:hover > .heading-anchor,
 .toc {
   padding: .75rem 1rem;
   margin-bottom: $section-spacing;
-  border: 1px solid $border-color;
+  border: 1px solid var(--border-color);
   border-radius: 4px;
 
   ul {

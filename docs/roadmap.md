@@ -85,7 +85,7 @@ For each plugin: add it to the Gemfile `:jekyll_plugins` group and `_config.yml`
 
 Goals: dark mode, better reading typography, accessible links, and a stronger homepage identity, done incrementally without replacing Hydeout.
 
-- [ ] **T4.1 Colors as CSS custom properties** (no visual change)
+- [x] **T4.1 Colors as CSS custom properties** (no visual change)
   - Keep Sass variables for breakpoints and spacing; emit `:root { --body-bg; --body-color; --heading-color; --link-color; --border-color; --muted; --code-bg; ... }` and use them in `_base`, `_type`, `_layout`, `_posts`, `_code`, `_pagination`, `_message`.
   - Done when: screenshots before and after are identical.
 - [ ] **T4.2 Dark mode**

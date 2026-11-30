@@ -71,8 +71,8 @@ body {
 }
 
 .content {
-  background: $body-bg;
-  color: $body-color;
+  background: var(--body-bg);
+  color: var(--body-color);
   padding: $section-spacing;
 }
 
@@ -185,8 +185,8 @@ body {
 
   // Make entire container background white to contrast against sidebar
   .container {
-    background: $body-bg;
-    color: $body-color;
+    background: var(--body-bg);
+    color: var(--body-color);
     padding: $section-spacing * 2;
     height: 100vh;
 
