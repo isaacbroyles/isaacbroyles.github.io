@@ -10,22 +10,22 @@
 
 .pagination {
   margin-bottom: $section-spacing;
-  color: $gray-3;
+  color: var(--pagination-color);
   text-align: center;
 
   > a {
     display: inline-block;
     padding: $padding-v $padding-h;
-    border: solid $border-color;
+    border: solid var(--border-color);
     border-radius: $border-radius;
     border-width: 1px;
     width: 60%;
     max-width: $sidebar-width;
-    background: $body-bg;
+    background: var(--body-bg);
     box-shadow: $default-box-shadow;
 
     &:hover {
-      background-color: $border-color;
+      background-color: var(--border-color);
     }
   }
 }
@@ -63,7 +63,7 @@
 
     + * {
       padding-top: $section-spacing;
-      border-top: 1px solid $border-color;
+      border-top: 1px solid var(--border-color);
       margin-top: $section-spacing;
     }
   }
