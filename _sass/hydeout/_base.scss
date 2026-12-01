@@ -49,6 +49,27 @@ body {
   --subtle: #999;
   --message-color: #717171;
   --pagination-color: #{$gray-3};
+  color-scheme: light dark;
+
+  @media (prefers-color-scheme: dark) {
+    --body-bg: #16181a;
+    --body-color: #c9cdd1;
+    --muted: #9aa0a6;
+    --heading-color: #eceff1;
+    --link-color: #5aaee8;
+    --border-color: #33383c;
+    --code-color: #e08a8f;
+    --code-bg: #1f2326;
+    --stripe-bg: #1c1f22;
+    --strong-color: #eceff1;
+    --hr-top: #33383c;
+    --hr-bottom: #16181a;
+    --abbr-color: #b0b5ba;
+    --quote-color: #9aa0a6;
+    --subtle: #8a9096;
+    --message-color: #9aa0a6;
+    --pagination-color: #5a6066;
+  }
 }
 
 main, article, section { display: block; }

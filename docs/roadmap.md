@@ -88,7 +88,7 @@ Goals: dark mode, better reading typography, accessible links, and a stronger ho
 - [x] **T4.1 Colors as CSS custom properties** (no visual change)
   - Keep Sass variables for breakpoints and spacing; emit `:root { --body-bg; --body-color; --heading-color; --link-color; --border-color; --muted; --code-bg; ... }` and use them in `_base`, `_type`, `_layout`, `_posts`, `_code`, `_pagination`, `_message`.
   - Done when: screenshots before and after are identical.
-- [ ] **T4.2 Dark mode**
+- [x] **T4.2 Dark mode**
   - `@media (prefers-color-scheme: dark)` redefining the properties, plus `color-scheme: light dark`.
   - Dark Rouge theme for `_syntax.scss` under the media query (e.g. from `rougify style github.dark`).
   - Optional T4.2b: manual toggle via `data-theme` on `<html>` and a small inline script with `localStorage`.
