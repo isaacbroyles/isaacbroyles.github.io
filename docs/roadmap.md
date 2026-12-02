@@ -92,7 +92,7 @@ Goals: dark mode, better reading typography, accessible links, and a stronger ho
   - `@media (prefers-color-scheme: dark)` redefining the properties, plus `color-scheme: light dark`.
   - Dark Rouge theme for `_syntax.scss` under the media query (e.g. from `rougify style github.dark`).
   - Optional T4.2b: manual toggle via `data-theme` on `<html>` and a small inline script with `localStorage`.
-- [ ] **T4.3 Reading typography**
+- [x] **T4.3 Reading typography**
   - `max-width: 70ch` content measure, body `line-height: 1.65`, fluid type scale with `clamp()`, slightly tighter heading letter-spacing.
   - Consider a self-hosted variable WOFF2 reading face (Source Serif 4, Literata, or Inter) in `assets/fonts/`; self-host Abril Fatface too and drop Google Fonts.
 - [ ] **T4.4 Accessibility**
