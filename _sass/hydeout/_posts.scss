@@ -36,7 +36,7 @@ article + *, .post-body ~ section, .post-body ~ nav.series, .post-body ~ nav.pos
 
 // h1-size h2
 h2.post-title, h2.page-title {
-  font-size: 2rem;
+  font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.25rem);
 }
 
 // Meta data line below post title
