@@ -95,7 +95,7 @@ Goals: dark mode, better reading typography, accessible links, and a stronger ho
 - [x] **T4.3 Reading typography**
   - `max-width: 70ch` content measure, body `line-height: 1.65`, fluid type scale with `clamp()`, slightly tighter heading letter-spacing.
   - Consider a self-hosted variable WOFF2 reading face (Source Serif 4, Literata, or Inter) in `assets/fonts/`; self-host Abril Fatface too and drop Google Fonts.
-- [ ] **T4.4 Accessibility**
+- [x] **T4.4 Accessibility**
   - Underline body links (`text-underline-offset: .2em`), add a `:focus-visible` outline.
   - Skip link in `default.html` ("Skip to content" to `#main`).
   - Raise `$gray-4` contrast to at least 4.6:1.
