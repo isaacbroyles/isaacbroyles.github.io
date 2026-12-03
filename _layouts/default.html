@@ -5,9 +5,11 @@
 
   <body class="{{ page.layout }}{% if page.url == '/' %} home{% endif %}">
 
+    <a class="skip-link" href="#main">Skip to content</a>
+
     {% include sidebar.html %}
 
-    <main class="container">
+    <main id="main" class="container" tabindex="-1">
       {{ content }}
     </main>
 

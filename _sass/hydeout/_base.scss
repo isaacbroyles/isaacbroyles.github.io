@@ -46,7 +46,7 @@ body {
   --hr-bottom: #fff;
   --abbr-color: #555;
   --quote-color: #7a7a7a;
-  --subtle: #999;
+  --subtle: #6f6f6f;
   --message-color: #717171;
   --pagination-color: #{$gray-3};
   color-scheme: light dark;
@@ -87,6 +87,48 @@ a {
 
   strong {
     color: inherit;
+  }
+}
+
+// Body-copy links are underlined so they don't rely on color alone
+main p a,
+main li a,
+main blockquote a,
+main td a {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--link-color);
+  outline-offset: 2px;
+}
+
+main:focus { outline: none; }
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  padding: .5rem 1rem;
+  background: var(--body-bg);
+  color: var(--link-color);
+  transform: translateY(-120%);
+
+  &:focus {
+    transform: none;
+    text-decoration: underline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
   }
 }
 

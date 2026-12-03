@@ -11,12 +11,12 @@ permalink: 404.html
 <ul class="posts-list">
   {% for post in site.posts limit:5 %}
     <li>
-      <h3>
+      <h2>
         <a href="{{ site.baseurl }}{{ post.url }}">
           {{ post.title }}
           <small>{{ post.date | date_to_string }}</small>
         </a>
-      </h3>
+      </h2>
     </li>
   {% endfor %}
 </ul>
