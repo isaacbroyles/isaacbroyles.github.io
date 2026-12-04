@@ -7,6 +7,20 @@ layout: default
 
   {{ content }}
 
+  {% if paginator.page == 1 %}
+  <section class="hero" aria-labelledby="hero-title">
+    <img class="hero-avatar" src="{{ site.baseurl }}/assets/images/isaac_broyles_portrait_bw.jpg" alt="Portrait of Isaac Broyles" width="200" height="200">
+    <div class="hero-text">
+      <h1 id="hero-title" class="hero-title">Hi, I'm Isaac Broyles.</h1>
+      <p class="hero-intro">I'm a software engineer and artist. I write about software, game development, and the cool things I find along the way.</p>
+      <p class="hero-actions">
+        <a class="hero-button" href="{{ site.baseurl }}/archive/">Blog</a>
+        <a class="hero-button" href="{{ site.baseurl }}/category/art/">Art</a>
+      </p>
+    </div>
+  </section>
+  {% endif %}
+
   {% for post in paginator.posts %}
   <article class="post-body">
     <h2 class="post-title">
