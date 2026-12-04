@@ -102,7 +102,7 @@ Goals: dark mode, better reading typography, accessible links, and a stronger ho
   - `aria-label` on sidebar `<nav>` landmarks; `prefers-reduced-motion` for button transitions.
   - Done when: Lighthouse Accessibility is 100 and axe reports no violations on home, post, and 404.
 - [ ] **T4.5 Homepage hero**
-  - Short intro, avatar (`isaac_broyles_bw.png`), and calls to action (Blog, Art) above the post list.
+  - Short intro, avatar (`isaac_broyles_portrait_bw.jpg`, shown as a 200px circle; use it instead of `isaac_broyles_bw.png`), and calls to action (Blog, Art) above the post list.
 - [ ] **T4.6 Post cards on the index**
   - Title, date, reading time, tags, excerpt, optional `page.image` thumbnail; whole card clickable.
 - [ ] **T4.7 Sidebar refresh**
