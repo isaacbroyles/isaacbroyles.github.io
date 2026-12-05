@@ -153,3 +153,60 @@ h3:hover > .heading-anchor,
     text-align: right;
   }
 }
+
+// Post cards on the index. The title link is stretched over the whole card;
+// other links (categories, tags, links in the excerpt) sit above it.
+.post-card {
+  position: relative;
+  padding: 1rem 1.25rem;
+  margin-bottom: $section-spacing;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  transition: border-color .15s;
+
+  &:hover,
+  &:focus-within {
+    border-color: var(--link-color);
+  }
+
+  // Cancel the sibling-separator rule meant for plain articles
+  & + & {
+    padding-top: 1rem;
+    margin-top: 0;
+    border-top: 1px solid var(--border-color);
+  }
+
+  .post-card-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  a:not(.post-card-link) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .post-card-image {
+    display: block;
+    width: 100%;
+    max-height: 14rem;
+    object-fit: cover;
+    margin-bottom: 1rem;
+    border-radius: 4px;
+  }
+
+  .post-title a {
+    text-decoration: none;
+  }
+
+  .post-tags {
+    margin-bottom: .75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post-card {
+    transition: none;
+  }
+}
