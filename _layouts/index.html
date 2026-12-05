@@ -22,13 +22,17 @@ layout: default
   {% endif %}
 
   {% for post in paginator.posts %}
-  <article class="post-body">
+  <article class="post-body post-card">
+    {% if post.image %}
+      <img class="post-card-image" src="{{ post.image | relative_url }}" alt="" loading="lazy" decoding="async">
+    {% endif %}
     <h2 class="post-title">
-      <a href="{{ site.baseurl }}{{ post.url }}">
+      <a class="post-card-link" href="{{ site.baseurl }}{{ post.url }}">
         {{ post.title }}
       </a>
     </h2>
     {% include post-meta.html post=post %}
+    {% include post-tags.html post=post %}
 
     {% if post.excerpt %}
       {{ post.excerpt }}
@@ -46,7 +50,7 @@ layout: default
       {% endcapture %}
 
       {% if content_words != excerpt_words %}
-        <a href="{{ site.baseurl }}{{ post.url }}">More &hellip;</a>
+        <a class="post-card-more" href="{{ site.baseurl }}{{ post.url }}">More &hellip;</a>
       {% endif %}
     {% endif %}
   </article>
