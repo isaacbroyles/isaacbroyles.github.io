@@ -1,4 +1,5 @@
 {% for link in site.data.social %}
+{% unless link.sidebar %}{% continue %}{% endunless %}
 <a
   id="{{ link.id }}"
   class="icon"
