@@ -1,12 +1,14 @@
-# Single source for social profile links. Rendered as sidebar icons by
+# Single source for social profile links. Rendered as icons by
 # _includes/custom-icon-links.html and copied into site.social.links (used by
 # jekyll-seo-tag for JSON-LD sameAs) by _plugins/social_links.rb.
 - id: github-profile-link
+  sidebar: true
   title: Github
   label: Github
   icon: github
   url: https://github.com/isaacbroyles
 - id: linkedin-link
+  sidebar: true
   title: LinkedIn
   label: LinkedIn
   icon: linkedin
@@ -27,6 +29,7 @@
   icon: keybase
   url: https://keybase.io/isaacbroyles
 - id: youtube-link
+  sidebar: true
   title: YouTube
   label: YouTube
   icon: youtube
@@ -37,6 +40,7 @@
   icon: stackoverflow
   url: https://stackoverflow.com/users/977549/isaac-broyles
 - id: instagram-art-link
+  sidebar: true
   title: Instagram Art
   label: Instagram
   icon: instagram
@@ -47,6 +51,7 @@
   icon: instagram
   url: https://www.instagram.com/isaacbroyles/
 - id: dev-link
+  sidebar: true
   title: DEV
   label: DEV
   icon: dev

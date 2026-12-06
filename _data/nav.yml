@@ -1,0 +1,9 @@
+# Primary sidebar navigation, in display order.
+- title: Home
+  url: /
+- title: Blog
+  url: /archive/
+- title: Art
+  url: /category/art/
+- title: About
+  url: /about.html

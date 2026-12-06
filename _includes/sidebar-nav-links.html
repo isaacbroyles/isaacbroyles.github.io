@@ -1,10 +1,13 @@
 <nav id="sidebar-nav-links" aria-label="Site">
   {% comment %}
-    The code below dynamically generates a sidebar nav of pages with
-    `sidebar_link: true` in the front-matter. See readme for usage.
+    Primary links come from _data/nav.yml; the remaining curated categories
+    from _data/categories.yml are listed under them.
   {% endcomment %}
+  {% for item in site.data.nav %}
+    <a class="page-link {% if page.url == item.url %} active{% endif %}"
+        href="{{ site.baseurl }}{{ item.url }}">{{ item.title }}</a>
+  {% endfor %}
 
-  {% include page-links.html %}
   {% include category-links.html %}
 
   {% include custom-nav-links.html %}

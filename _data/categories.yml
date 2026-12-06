@@ -2,6 +2,7 @@
 # `slug` must match the value used in a post's `categories` front matter.
 - slug: art
   title: Art
+  primary: true # linked from _data/nav.yml instead
 - slug: cool-stuff
   title: Cool Stuff
 - slug: gamedev

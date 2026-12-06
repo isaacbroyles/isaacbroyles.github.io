@@ -1,7 +1,9 @@
 {% comment %}
-  Links to the curated categories in _data/categories.yml
+  Links to the curated categories in _data/categories.yml, except those
+  already in the primary nav (`primary: true`)
 {% endcomment %}
 {% for cat in site.data.categories %}
+  {% if cat.primary %}{% continue %}{% endif %}
   {% capture cat_url %}/category/{{ cat.slug }}/{% endcapture %}
   <a class="category-link {% if page.url == cat_url %} active{% endif %}"
       href="{{ site.baseurl }}{{ cat_url }}">{{ cat.title }}</a>

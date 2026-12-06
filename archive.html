@@ -2,7 +2,6 @@
 layout: page
 title: Archive
 permalink: /archive/
-sidebar_link: true
 ---
 
 {% assign posts_by_year = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
