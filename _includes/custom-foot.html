@@ -1,1 +1,36 @@
-<!-- Optional footer content -->
+<script>
+  // Code blocks: language label and copy button.
+  (function () {
+    var blocks = document.querySelectorAll("div.highlighter-rouge");
+    Array.prototype.forEach.call(blocks, function (block) {
+      var pre = block.querySelector("pre");
+      if (!pre) return;
+      var bar = document.createElement("div");
+      bar.className = "code-toolbar";
+      var match = /language-([\w+#-]+)/.exec(block.className);
+      if (match && match[1] !== "plaintext") {
+        var label = document.createElement("span");
+        label.className = "code-lang";
+        label.textContent = match[1];
+        bar.appendChild(label);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        var button = document.createElement("button");
+        button.type = "button";
+        button.className = "code-copy";
+        button.textContent = "Copy";
+        button.addEventListener("click", function () {
+          navigator.clipboard.writeText(pre.innerText).then(function () {
+            button.textContent = "Copied";
+            setTimeout(function () { button.textContent = "Copy"; }, 2000);
+          }, function () {
+            button.textContent = "Failed";
+            setTimeout(function () { button.textContent = "Copy"; }, 2000);
+          });
+        });
+        bar.appendChild(button);
+      }
+      block.insertBefore(bar, block.firstChild);
+    });
+  })();
+</script>
