@@ -61,6 +61,46 @@ pre {
   overflow-x: auto;
 }
 
+// Language label and copy button (added by custom-foot.html)
+.code-toolbar {
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 1.5rem;
+  margin-bottom: .25rem;
+  font-size: .75rem;
+}
+
+.code-lang {
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+
+.code-copy {
+  padding: .1rem .6rem;
+  margin-left: auto;
+  font: inherit;
+  color: var(--muted);
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: .25rem;
+
+  &:hover {
+    color: var(--body-color);
+    border-color: var(--muted);
+  }
+}
+
+// Larger code on small screens
+@media (max-width: $large-breakpoint) {
+  .highlight {
+    font-size: .9rem;
+  }
+}
+
 // Gist via GitHub Pages
 // .gist .gist-file {
 //   font-family: Menlo, Monaco, "Courier New", monospace !important;

@@ -109,7 +109,7 @@ Goals: dark mode, better reading typography, accessible links, and a stronger ho
   - Trim social icons to the 5–6 you use; move the rest to About or `/links`.
   - Update or drop Twitter; add Mastodon/Bluesky if used (`rel="me"` already supported).
   - Group nav as Home / Blog (archive) / Art / About.
-- [ ] **T4.8 Code blocks**
+- [x] **T4.8 Code blocks**
   - Copy button (small vanilla JS in `custom-foot.html`), language label from `language-*`, `overflow-x: auto`, larger code font on mobile.
 - [ ] **T4.9 Print stylesheet**
   - `@media print` hiding the sidebar and printing link URLs.
