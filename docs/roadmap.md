@@ -111,7 +111,7 @@ Goals: dark mode, better reading typography, accessible links, and a stronger ho
   - Group nav as Home / Blog (archive) / Art / About.
 - [x] **T4.8 Code blocks**
   - Copy button (small vanilla JS in `custom-foot.html`), language label from `language-*`, `overflow-x: auto`, larger code font on mobile.
-- [ ] **T4.9 Print stylesheet**
+- [x] **T4.9 Print stylesheet**
   - `@media print` hiding the sidebar and printing link URLs.
 
 ## Phase 5: Performance and media

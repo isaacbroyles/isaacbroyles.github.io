@@ -1,0 +1,79 @@
+/*
+  Print
+
+  Hide site chrome, drop the sidebar layout and colors, and print link URLs
+  so the content reads well on paper or as a PDF.
+*/
+
+@media print {
+  body {
+    display: block;
+    height: auto;
+    min-width: 0;
+    min-height: 0;
+    overflow: visible;
+    background: #fff;
+    color: #000;
+
+    > * { max-height: none; overflow: visible; }
+  }
+
+  #sidebar,
+  .skip-link,
+  .code-copy,
+  .pagination,
+  .series,
+  .post-nav,
+  .related,
+  .heading-anchor {
+    display: none !important;
+  }
+
+  .container {
+    display: block;
+    height: auto;
+    padding: 0;
+    background: none;
+    color: #000;
+  }
+
+  .content {
+    padding: 0;
+    background: none;
+    color: #000;
+  }
+
+  .container > header {
+    color: #000;
+    margin: 0 0 1rem;
+
+    h1, h2 { color: #000; }
+  }
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+  }
+
+  // Print the destination of external links
+  .post-body a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: .85em;
+    word-break: break-all;
+  }
+
+  pre, blockquote, img, figure {
+    break-inside: avoid;
+  }
+
+  pre {
+    white-space: pre-wrap;
+    overflow: visible;
+    border: 1px solid #999;
+    background: none;
+  }
+
+  h1, h2, h3, h4 { break-after: avoid; }
+
+  img { max-width: 100% !important; }
+}
