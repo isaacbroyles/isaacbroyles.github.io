@@ -120,7 +120,7 @@ Goals: dark mode, better reading typography, accessible links, and a stronger ho
   - Recompress the IMG_*.jpg files to around 1600px wide at roughly 150 KB; add WebP/AVIF; add `loading="lazy" decoding="async"` and width/height.
 - [ ] **T5.2 Lightweight responsive images** (**Split**)
   - [ ] (a) `_includes/figure.html` taking `src`, `alt`, `caption`, `width`, outputting `<figure><picture>` with WebP and JPG sources.
-  - [ ] (b) `npm run images` script using `sharp` to generate variants into `assets/images/...`.
+  - [ ] (b) `npm run images` script using `sharp` to generate variants into `assets/images/...`. Covered by T9.3's `scripts/photos/process.mjs`; point this script at it rather than writing a second one.
   - [ ] (c) Migrate the two posts that use images.
 - [ ] **T5.3 Compressed CSS** via `sass: style: compressed` in `_config.yml`.
 - [ ] **T5.4 Lighthouse CI** (**Split**; do after T4.4, and ideally T5.1)
@@ -189,14 +189,96 @@ Goals: dark mode, better reading typography, accessible links, and a stronger ho
 - [ ] **T8.1 Projects page** (`/projects/`) (**Split**)
   - [ ] (a) `_data/projects.yml` (or a `_projects` collection) and card layout.
   - [ ] (b) Content.
-- [ ] **T8.2 Art gallery** (`/art/`) (**Split**)
-  - [ ] (a) `_art` collection or `_data/art.yml` and layout.
-  - [ ] (b) CSS grid and native `<dialog>` lightbox, reusing T5.2.
-  - [ ] (c) Content.
+- [ ] ~~**T8.2 Art gallery** (`/art/`)~~ Replaced by Phase 9: `/art/` becomes a filtered view of the `_photos` collection (T9.4), with the lightbox in T9.5 and content from the Instagram sync (T9.8).
 - [ ] **T8.3 `/now` page.**
 - [ ] **T8.4 `/uses` page**, linking the PC build posts.
 - [ ] **T8.5 Notes/TIL collection** (`_notes`) for short-form posts like "Cool Stuff This Week", so long-form articles stand out.
 - [ ] **T8.6 Comments (optional)** via giscus in `post.html` behind `comments: true`.
+
+## Phase 9: Photos syndicated from Instagram
+
+Goal: every Instagram post (`@isaacbroyles` photos and `@isaacbroyles.art` art, both in `_data/social.yml`) also gets a permanent copy on the site. This is PESOS (publish elsewhere, syndicate to your own site). A daily GitHub Action pulls new posts through the Instagram API, saves web-sized images to the repo, writes one file per post into a `_photos` collection, and opens a PR for review. Merging deploys.
+
+Approach and constraints:
+
+- **Source:** the Instagram API with Instagram Login (`graph.instagram.com`). The old Basic Display API was shut down in December 2024. Embeds and scraping are ruled out: embeds aren't a copy, and scraping breaks Instagram's terms. The data export is only for backfill.
+- **Images:** `media_url` links expire, so always download, never hotlink. The API returns Instagram's recompressed copy (about 1080px); T9.10 lets a full-resolution original replace it. Strip GPS EXIF and keep Artist and Copyright.
+- **Video and Reels:** store the cover image and link to Instagram. Don't commit MP4s.
+- **Repo size:** commit only the web variants (about 150–300 KB each). Consider Git LFS only if the repo nears 1 GB.
+- **PRs from the sync:** PRs opened with `GITHUB_TOKEN` don't trigger `ci.yml`, so the sync uses the `SYNC_BOT_TOKEN` secret.
+- **Build without a token:** T9.1–T9.6 need no Instagram access. Build and test them against a fixture JSON first.
+
+Manual prerequisites (Isaac, not Claude):
+
+- **P1** Make each synced account a Creator or Business account.
+- **P2** Create a Meta developer app with the "Instagram API with Instagram Login" product. Generate a long-lived token per account (scope `instagram_business_basic`) and save them as repo secrets `INSTAGRAM_TOKEN_PHOTOS` and `INSTAGRAM_TOKEN_ART`.
+- **P3** Create a fine-grained PAT or GitHub App with `contents`, `pull-requests`, and `secrets: write` on this repo, saved as `SYNC_BOT_TOKEN`.
+- **P4** (Optional, for T9.10) Keep full-resolution exports of posted photos.
+
+Front matter for one post, `_photos/YYYY-MM-DD-<shortcode>.md`:
+
+```yaml
+title: "First line of caption"   # editable in the sync PR
+date: 2026-12-01T18:04:00-06:00
+account: photos                  # photos | art
+instagram_id: "1789…"
+instagram_url: https://www.instagram.com/p/<shortcode>/
+media_type: CAROUSEL_ALBUM       # IMAGE | VIDEO | CAROUSEL_ALBUM
+images:
+  - id: "1789…"                  # folder under assets/photos/
+    width: 1080
+    height: 1350
+    alt: ""                      # API alt_text if present, else filled in the PR
+tags: [landscape, film]          # from hashtags
+```
+
+The body is the caption with hashtags removed.
+
+- [x] **T9.0 Add Phase 9 to the roadmap.**
+- [ ] **T9.1 `_photos` collection and schema**
+  - `_config.yml`: `collections: photos: output: true, permalink: /photos/:name/`, plus a `defaults` entry with `layout: photo`.
+  - Document the front matter above in `docs/photos.md`. Add one hand-written sample entry under `_photos/` with an image in `assets/photos/sample/`; T9.8 deletes it.
+  - Done when: `bundle exec jekyll build` outputs `/photos/<sample>/index.html`.
+- [ ] **T9.2 Photo page layout** (`_layouts/photo.html`, `_includes/photo-picture.html`, `_sass/hydeout/_photos.scss`)
+  - Loop over `page.images` and render `<picture>` with WebP and JPG `srcset` (480, 960, 1440 widths), with `width`, `height`, and `alt`. Every image after the first gets `loading="lazy" decoding="async"`, as in `_layouts/index.html`.
+  - Show the caption, a `<time>` date, tag links, and an "Also on Instagram" link with `class="u-syndication"`. Mark the page up as an h-entry with u-photo.
+  - `photo-picture.html` is reused by the grid, the lightbox, and posts (covers T5.2(a)).
+  - Done when: the sample page renders in light and dark mode and html-proofer passes.
+- [ ] **T9.3 Image processing script** (`scripts/photos/process.mjs`, `package.json`)
+  - `node scripts/photos/process.mjs <input.jpg> <id>` uses `sharp` (pinned) to write `assets/photos/<id>/{480,960,1440}.{webp,jpg}`, never upscaling. It strips GPS EXIF, keeps Artist and Copyright, and prints `{width,height}` as JSON.
+  - Export the function for T9.6(c). Add `npm run photos:process`.
+  - Done when: the sample produces six files, each under 300 KB.
+- [ ] **T9.4 `/photos/` gallery** (`photos/index.html`, `_data/nav.yml`; after T9.2)
+  - A responsive CSS grid of square thumbnails, newest first, using `photo-picture.html` at 480px and linking to each photo page.
+  - Filter tabs (All / Photos / Art) from `account`. `/art/` is the same page pre-filtered to art; point the "Art" nav entry there and add "Photos".
+  - Done when: the grid renders with no layout shift (every image has width and height).
+- [ ] **T9.5 Lightbox** (`assets/js/lightbox.js`, no dependencies; after T9.4)
+  - A native `<dialog>` that opens from a grid click, with arrow keys, swipe, and Esc. Without JS, links go to the photo page.
+  - Done when: it works at desktop and mobile widths, and focus returns to the thumbnail on close.
+- [ ] **T9.6 Sync script** (`scripts/instagram/`) (**Split**)
+  - [ ] (a) **Fetch and normalize.** `fetch.mjs` pages through `GET /me/media?fields=id,caption,media_type,media_url,thumbnail_url,permalink,timestamp,alt_text,children{id,media_type,media_url,thumbnail_url,alt_text}` and returns plain objects. `--fixture test/fixtures/instagram-media.json` reads a file instead of the API. No file writes. Done when: fixture mode prints IMAGE, VIDEO, and CAROUSEL posts.
+  - [ ] (b) **Caption parsing.** `caption.mjs` takes the title from the first line (at most 70 characters, falling back to "Photo, DATE"), turns hashtags into `tags`, strips them from the body, and builds a slug. Add `node --test` tests.
+  - [ ] (c) **Write posts** (after T9.3, (a), and (b)). `sync.mjs` skips any `instagram_id` already in `_photos/`, downloads each image (the cover for VIDEO), runs T9.3's processor, and writes `_photos/*.md` with the `yaml` package. Flags: `--account photos|art`, `--all`, `--since`. Done when: a fixture run produces entries that build, and a second run changes nothing.
+- [ ] **T9.7 Scheduled sync workflow** (`.github/workflows/instagram-sync.yml`; after T9.6 and P1–P3)
+  - Runs daily and on `workflow_dispatch`, with a matrix over the accounts. It runs `sync.mjs --account <account>` and opens or updates one PR on branch `instagram-sync` with `peter-evans/create-pull-request` (pinned) and `SYNC_BOT_TOKEN`. The PR body lists new posts and flags empty `alt`.
+  - Opens an issue on failure, such as an expired token.
+  - Done when: a manual dispatch opens a PR that passes CI.
+- [ ] **T9.8 Backfill** (after T9.7)
+  - Run the sync locally with `--all` for each account, delete the T9.1 sample, and open the PR. Split it by year if the diff is too large to review.
+  - Done when: every existing Instagram post is on the site.
+- [ ] **T9.9 Token refresh workflow** (`.github/workflows/instagram-token-refresh.yml`)
+  - Runs monthly and on `workflow_dispatch`. It calls `GET /refresh_access_token?grant_type=ig_refresh_token` for each token and saves the result with `gh secret set` using `SYNC_BOT_TOKEN`. Tokens never appear in logs; it opens an issue on failure.
+  - Done when: a manual dispatch rotates the secrets and the next sync still works.
+- [ ] **T9.10 Full-resolution originals** (optional)
+  - If `photo-originals/<instagram_id>.jpg` exists (gitignored, or LFS), the sync and a new `npm run photos:reprocess <id>` use it instead of the Instagram copy and add a 2048px variant.
+  - Done when: a reprocessed post is visibly sharper, and only `width` and `height` change in its Markdown.
+- [ ] **T9.11 Feeds, SEO, and licensing**
+  - Add `photos` to jekyll-feed (`feed: collections: photos`) and check the sitemap. Set each photo page's `image` to its 1440 JPG for social cards. Add JSON-LD `ImageObject` with `creator`, `copyrightNotice`, and `license`, and a license line in the footer.
+  - Done when: the feed validates and a card preview shows the photo.
+- [ ] **T9.12 Latest photos on the homepage.** The six newest thumbnails in `_layouts/index.html`, linking to `/photos/`.
+- [ ] **T9.13 Docs.** CLAUDE.md (photos collection, sync workflow, secrets, adding alt text) and the README (T7.4).
+
+Later: POSSE, where a `_photos` entry is written on the site first and a workflow posts it to Instagram via the Content Publishing API (`instagram_business_content_publish`). The same front matter works; `instagram_id` is filled in after publishing.
 
 ## Suggested order
 
@@ -208,3 +290,4 @@ Goals: dark mode, better reading typography, accessible links, and a stronger ho
 6. Phase 6.
 7. Phase 7, in any order.
 8. Phase 8, at your own pace.
+9. Phase 9: T9.1 → T9.2 and T9.3 → T9.4 → T9.5; T9.6(a) and (b), then (c) → T9.7 → T9.8 → T9.9. T9.10–T9.13 any time after T9.8.
