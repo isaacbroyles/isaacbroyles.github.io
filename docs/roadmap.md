@@ -119,7 +119,7 @@ Goals: dark mode, better reading typography, accessible links, and a stronger ho
 - [x] **T5.1 Image hygiene**
   - Recompress the IMG_*.jpg files to around 1600px wide at roughly 150 KB; add WebP/AVIF; add `loading="lazy" decoding="async"` and width/height.
 - [ ] **T5.2 Lightweight responsive images** (**Split**)
-  - [ ] (a) `_includes/figure.html` taking `src`, `alt`, `caption`, `width`, outputting `<figure><picture>` with WebP and JPG sources.
+  - [x] (a) `_includes/figure.html` taking `src`, `alt`, `caption`, `width`, outputting `<figure><picture>` with WebP and JPG sources.
   - [ ] (b) `npm run images` script using `sharp` to generate variants into `assets/images/...`. Covered by T9.3's `scripts/photos/process.mjs`; point this script at it rather than writing a second one.
   - [ ] (c) Migrate the two posts that use images.
 - [ ] **T5.3 Compressed CSS** via `sass: style: compressed` in `_config.yml`.

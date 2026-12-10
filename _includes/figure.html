@@ -1,0 +1,26 @@
+{%- comment -%}
+  Responsive figure with a WebP source and a JPG fallback.
+
+  Parameters:
+    src      (required) path to the JPG, e.g. /assets/images/post/photo.jpg;
+             a .webp file with the same basename must sit next to it
+    alt      (required) alt text; use "" for purely decorative images
+    width    (required) intrinsic width in px, to avoid layout shift
+    height   (required) intrinsic height in px
+    caption  (optional) rendered in a <figcaption>
+    lazy     (optional, default true) pass lazy=false for above-the-fold images
+
+  Example:
+    {% include figure.html src="/assets/images/x/a.jpg" alt="A thing" width=1600 height=1200 caption="A thing" %}
+{%- endcomment -%}
+{%- assign figure_src = include.src | relative_url -%}
+{%- assign figure_webp = figure_src | replace: '.jpeg', '.webp' | replace: '.jpg', '.webp' | replace: '.png', '.webp' -%}
+<figure class="figure">
+  <picture>
+    <source srcset="{{ figure_webp }}" type="image/webp">
+    <img src="{{ figure_src }}" alt="{{ include.alt | escape }}" width="{{ include.width }}" height="{{ include.height }}"{% unless include.lazy == false %} loading="lazy" decoding="async"{% endunless %}>
+  </picture>
+  {%- if include.caption %}
+  <figcaption>{{ include.caption }}</figcaption>
+  {%- endif %}
+</figure>
