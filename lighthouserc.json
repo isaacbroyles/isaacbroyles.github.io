@@ -1,0 +1,13 @@
+{
+  "ci": {
+    "collect": {
+      "staticDistDir": "./_site",
+      "numberOfRuns": 3,
+      "url": [
+        "/index.html",
+        "/2018/07/15/model-mapper.html",
+        "/about.html"
+      ]
+    }
+  }
+}
