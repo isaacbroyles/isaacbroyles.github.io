@@ -2,3 +2,5 @@ _site
 .sass-cache
 *.gem
 node_modules
+
+.lighthouseci/

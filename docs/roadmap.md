@@ -126,12 +126,22 @@ Goals: dark mode, better reading typography, accessible links, and a stronger ho
 - [ ] **T5.4 Lighthouse CI** (**Split**; do after T4.4, and ideally T5.1)
   - Why it fits: the site is static, so `_site` can be audited with no server of our own (`staticDistDir`). Three runs on three URLs take about 1–2 minutes, and it runs as its own parallel job in `ci.yml`, so it doesn't lengthen the Jekyll build or the deploy workflow. Scores map to numeric assertions, so pass/fail is well defined.
   - Scope: PR checks only. Don't gate `pages.yml` deploys on it, because a flaky perf score shouldn't block publishing.
-  - [ ] (a) Config and local run
+  - [x] (a) Config and local run
     - `npm i -D @lhci/cli` (pin the version) and add `"lhci": "lhci autorun"` to `package.json` scripts.
     - Add `lighthouserc.json`: `collect.staticDistDir: "./_site"`, `numberOfRuns: 3` (the median is used), and `url` for `/index.html`, one post (pick a text-heavy one), and `/about/index.html`. Skip `404.html`: its HTTP 404 status trips `is-crawlable` and `http-status-code`.
     - Use mobile emulation (the Lighthouse default); it is the stricter profile.
     - Run `JEKYLL_ENV=production bundle exec jekyll build && npm run lhci` locally and record baseline scores in this file.
     - Done when: the command runs locally and prints per-URL scores.
+    - Implemented as `lhci collect` plus `scripts/lhci-scores.mjs` (median per URL), not `lhci autorun`, which applies default assertions before (b) defines them. Part (b) adds `lhci assert`.
+    - Baseline (2026-12-12, mobile, median of 3, `/about.html` instead of `/about/index.html` and `/2018/07/15/model-mapper.html` as the post):
+
+      | URL | Perf | A11y | Best Practices | SEO | LCP (ms) |
+      | --- | --- | --- | --- | --- | --- |
+      | `/index.html` | 99 | 90 | 96 | 100 | 1671 |
+      | `/2018/07/15/model-mapper.html` | 100 | 96 | 96 | 100 | 1444 |
+      | `/about.html` | 100 | 93 | 96 | 100 | 1403 |
+
+    - Accessibility is below 100 (the `color-contrast` audit fails), so T5.4(b) keeps Accessibility at `warn` until that is fixed.
   - [ ] (b) Assertions (pass/fail criteria)
     - Category scores, as `error`: Accessibility = 1 (set to `warn` until T4.4 lands), Best Practices ≥ 0.95, SEO ≥ 0.95, Performance ≥ 0.9. Ratchet Performance to 0.95 once T5.1 is done.
     - Metric audits, as `error`, because they are less noisy than the composite score: `largest-contentful-paint` ≤ 2500 ms, `cumulative-layout-shift` ≤ 0.1, `total-blocking-time` ≤ 200 ms.
