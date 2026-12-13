@@ -44,17 +44,11 @@ Here is the build I ended up with:
 
 Here is the finished product, nicely tucked in my entertainment center under my primary TV. The PS4 goes unused nowadays!
 
-<picture>
-  <source srcset="/assets/images/2020-06-06-small-form-factor-pc-build-part-2/IMG_2133.webp" type="image/webp">
-  <img src="/assets/images/2020-06-06-small-form-factor-pc-build-part-2/IMG_2133.jpg" alt="Thermaltake Core V1 build in entertainment center" width="1600" height="1200" loading="lazy" decoding="async">
-</picture>
+{% include figure.html src="/assets/images/2020-06-06-small-form-factor-pc-build-part-2/IMG_2133.jpg" alt="Thermaltake Core V1 build in entertainment center" width=1600 height=1200 %}
 
 I also recommend some of the following accessories for comfortable couch gaming.
 
-<picture>
-  <source srcset="/assets/images/2020-06-06-small-form-factor-pc-build-part-2/IMG_2138.webp" type="image/webp">
-  <img src="/assets/images/2020-06-06-small-form-factor-pc-build-part-2/IMG_2138.jpg" alt="Couch gaming accessories" width="900" height="1200" loading="lazy" decoding="async">
-</picture>
+{% include figure.html src="/assets/images/2020-06-06-small-form-factor-pc-build-part-2/IMG_2138.jpg" alt="Couch gaming accessories" width=900 height=1200 %}
 
 The Corsair Lapboard got 100+ hours of use recently on a playthrough of Pillars of Eternity, so I can strongly recommend that as well.
 
