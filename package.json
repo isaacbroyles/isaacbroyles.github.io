@@ -2,7 +2,7 @@
   "private": true,
   "scripts": {
     "lint:md": "markdownlint-cli2 \"**/*.md\" \"#vendor\" \"#node_modules\" \"#_site\"",
-    "lhci": "lhci collect && node scripts/lhci-scores.mjs"
+    "lhci": "lhci collect && node scripts/lhci-scores.mjs && lhci assert"
   },
   "devDependencies": {
     "@lhci/cli": "0.17.0",

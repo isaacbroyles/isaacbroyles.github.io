@@ -13,7 +13,7 @@ bundle install                 # install Jekyll + plugins (versions pinned by th
 bundle exec jekyll serve       # local dev server at http://localhost:4000, output in _site/
 bundle exec jekyll build       # one-off build
 JEKYLL_ENV=production bundle exec jekyll build   # build with analytics enabled
-JEKYLL_ENV=production bundle exec jekyll build && npm run lhci   # Lighthouse scores per URL (config in lighthouserc.json)
+JEKYLL_ENV=production bundle exec jekyll build && npm run lhci   # Lighthouse scores per URL, then asserts thresholds (lighthouserc.json)
 ```
 
 There are no tests. `.github/workflows/ci.yml` runs on pull requests: it builds the site, runs html-proofer on `_site` (internal links and images only; `bundle exec htmlproofer ./_site --disable-external --no-enforce-https` locally), and lints Markdown with `npm run lint:md` (markdownlint-cli2, pinned in `package.json`, rules from `.markdownlint.json` with MD002 and MD013/line-length disabled). html-proofer is in the Gemfile's `:test` group. Run `npm install` once to get the linter; a Claude Code `PostToolUse` hook (`.claude/hooks/markdownlint.sh`, wired in `.claude/settings.json`) lints each Markdown file after Claude edits it and reports errors back.
