@@ -142,13 +142,14 @@ Goals: dark mode, better reading typography, accessible links, and a stronger ho
       | `/about.html` | 100 | 93 | 96 | 100 | 1403 |
 
     - Accessibility is below 100 (the `color-contrast` audit fails), so T5.4(b) keeps Accessibility at `warn` until that is fixed.
-  - [ ] (b) Assertions (pass/fail criteria)
+  - [x] (b) Assertions (pass/fail criteria)
     - Category scores, as `error`: Accessibility = 1 (set to `warn` until T4.4 lands), Best Practices ≥ 0.95, SEO ≥ 0.95, Performance ≥ 0.9. Ratchet Performance to 0.95 once T5.1 is done.
     - Metric audits, as `error`, because they are less noisy than the composite score: `largest-contentful-paint` ≤ 2500 ms, `cumulative-layout-shift` ≤ 0.1, `total-blocking-time` ≤ 200 ms.
     - Budget: `resource-summary:total:size` ≤ 500 KB per page and `resource-summary:image:size` ≤ 300 KB (needs T5.1; start at `warn`).
     - Turn off audits that only measure the CI static server, not the site: `uses-text-compression`, `uses-long-cache-ttl`, `uses-http2`. GitHub Pages already serves gzip/brotli and cache headers.
     - Leave out `is-on-https`/`redirects-http`, which don't apply on localhost.
     - Done when: a deliberate regression (e.g. removing an `<img alt>`) fails the command with a clear message, and the baseline passes.
+    - Implemented in `lighthouserc.json` (`assert` block, median of runs); `npm run lhci` now ends with `lhci assert`. Accessibility stays `warn` (the `color-contrast` audit still fails), and the image budget warns (the home page is about 388 KB of images). Verified with a `noindex` meta tag, which fails the SEO assertion. The old `uses-*` audits are replaced by insight audits in current Lighthouse, so both names are turned off.
   - [ ] (c) CI job
     - Add a `lighthouse` job to `ci.yml` (needs Ruby and Node setup, `JEKYLL_ENV=production` build, then `npm run lhci`), and cache the npm install. It runs in parallel with the other jobs.
     - Set `upload.target: temporary-public-storage` to get report links in the logs, or upload `.lighthouseci/` as an artifact instead if you'd rather not publish reports.
