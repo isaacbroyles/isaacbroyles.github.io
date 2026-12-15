@@ -150,11 +150,12 @@ Goals: dark mode, better reading typography, accessible links, and a stronger ho
     - Leave out `is-on-https`/`redirects-http`, which don't apply on localhost.
     - Done when: a deliberate regression (e.g. removing an `<img alt>`) fails the command with a clear message, and the baseline passes.
     - Implemented in `lighthouserc.json` (`assert` block, median of runs); `npm run lhci` now ends with `lhci assert`. Accessibility stays `warn` (the `color-contrast` audit still fails), and the image budget warns (the home page is about 388 KB of images). Verified with a `noindex` meta tag, which fails the SEO assertion. The old `uses-*` audits are replaced by insight audits in current Lighthouse, so both names are turned off.
-  - [ ] (c) CI job
+  - [x] (c) CI job
     - Add a `lighthouse` job to `ci.yml` (needs Ruby and Node setup, `JEKYLL_ENV=production` build, then `npm run lhci`), and cache the npm install. It runs in parallel with the other jobs.
     - Set `upload.target: temporary-public-storage` to get report links in the logs, or upload `.lighthouseci/` as an artifact instead if you'd rather not publish reports.
     - Add a step timeout (`timeout-minutes: 10`) so a hung Chrome can't stall PRs.
     - Done when: a PR shows the job in about 2 minutes or less, and a failing assertion fails the check.
+    - Implemented as a `lighthouse` job in `ci.yml` that uploads `.lighthouseci/` as an artifact (no public storage).
   - [ ] (d) Stability and upkeep
     - Google Fonts is fetched over the network during the audit, which adds variance. Once T4.3 self-hosts fonts, tighten the thresholds.
     - If the job is flaky, raise `numberOfRuns` to 5 before loosening any threshold.
