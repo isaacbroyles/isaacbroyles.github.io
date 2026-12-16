@@ -123,7 +123,7 @@ Goals: dark mode, better reading typography, accessible links, and a stronger ho
   - [ ] (b) `npm run images` script using `sharp` to generate variants into `assets/images/...`. Covered by T9.3's `scripts/photos/process.mjs`; point this script at it rather than writing a second one.
   - [x] (c) Migrate the two posts that use images. (Only the SFF PC Build part 2 post has inline images; the others use front-matter `image` only.)
 - [x] **T5.3 Compressed CSS** via `sass: style: compressed` in `_config.yml`.
-- [ ] **T5.4 Lighthouse CI** (**Split**; do after T4.4, and ideally T5.1)
+- [x] **T5.4 Lighthouse CI** (**Split**; do after T4.4, and ideally T5.1)
   - Why it fits: the site is static, so `_site` can be audited with no server of our own (`staticDistDir`). Three runs on three URLs take about 1–2 minutes, and it runs as its own parallel job in `ci.yml`, so it doesn't lengthen the Jekyll build or the deploy workflow. Scores map to numeric assertions, so pass/fail is well defined.
   - Scope: PR checks only. Don't gate `pages.yml` deploys on it, because a flaky perf score shouldn't block publishing.
   - [x] (a) Config and local run
@@ -156,10 +156,11 @@ Goals: dark mode, better reading typography, accessible links, and a stronger ho
     - Add a step timeout (`timeout-minutes: 10`) so a hung Chrome can't stall PRs.
     - Done when: a PR shows the job in about 2 minutes or less, and a failing assertion fails the check.
     - Implemented as a `lighthouse` job in `ci.yml` that uploads `.lighthouseci/` as an artifact (no public storage).
-  - [ ] (d) Stability and upkeep
+  - [x] (d) Stability and upkeep
     - Google Fonts is fetched over the network during the audit, which adds variance. Once T4.3 self-hosts fonts, tighten the thresholds.
     - If the job is flaky, raise `numberOfRuns` to 5 before loosening any threshold.
     - Document the thresholds and how to run `npm run lhci` in CLAUDE.md (Commands) and the README (T7.4).
+    - Done in CLAUDE.md (Commands); the README part moves to T7.4, which should copy that paragraph. Fonts are still loaded from Google Fonts (T4.3's self-hosting was optional and not done), so thresholds are unchanged; three local runs per URL gave identical scores (2026-12-16), so `numberOfRuns` stays at 3.
 
 ## Phase 6: SEO and social sharing
 
