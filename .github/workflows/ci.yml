@@ -83,7 +83,7 @@ jobs:
       # Keep reports private: upload them as an artifact, not to public storage.
       - name: Upload Lighthouse reports
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: lighthouse-reports
           path: .lighthouseci/
