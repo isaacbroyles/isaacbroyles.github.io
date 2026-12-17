@@ -1,5 +1,6 @@
 ---
 title: "Podcasts to Listen to"
+description: "The developer podcasts currently in my listening rotation."
 categories:
   - cool-stuff
 tags:

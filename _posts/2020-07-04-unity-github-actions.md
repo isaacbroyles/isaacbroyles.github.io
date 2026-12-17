@@ -1,5 +1,6 @@
 ---
 title: "Building Unity with GitHub Actions"
+description: "Step-by-step guide to testing and building a Unity project with GitHub Actions, including license activation and tagged release builds."
 image: /assets/images/2020-07-04-unity-github-actions/unity.png
 toc: true
 last_modified_at: 2021-07-31T21:19:22+00:00

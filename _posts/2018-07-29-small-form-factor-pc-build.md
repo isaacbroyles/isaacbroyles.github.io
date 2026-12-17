@@ -1,5 +1,6 @@
 ---
 title: "Small Form Factor PC Build Part 1"
+description: "Planning a small form factor gaming PC that lives in the living room, so I can play games from the couch."
 categories:
   - video-games
 series: "Small Form Factor PC Build"

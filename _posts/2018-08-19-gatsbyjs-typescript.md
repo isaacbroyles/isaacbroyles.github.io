@@ -1,5 +1,6 @@
 ---
 title: "Working in GatsbyJS with Typescript Pt. 1"
+description: "Notes from building my first GatsbyJS site in TypeScript, including generating types from GraphQL queries with gql-gen."
 series: "GatsbyJS with Typescript"
 tags:
   - typescript

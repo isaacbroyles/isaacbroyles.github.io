@@ -1,5 +1,6 @@
 ---
 title: "Cool Stuff I Found This Week"
+description: "Weekly roundup: GatsbyJS, a few Maven plugins, and a .NET command-line parser."
 redirect_from:
   - /cool-stuff/2018/07/29/cool-stuff-this.week.html
 categories:

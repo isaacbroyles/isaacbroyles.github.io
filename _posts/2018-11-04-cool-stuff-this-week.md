@@ -1,5 +1,6 @@
 ---
 title: "Cool Stuff I Found This Week"
+description: "Weekly roundup: the CNCF landscape, Microsoft's dev box setup scripts, and kubectx for switching Kubernetes contexts."
 categories:
   - cool-stuff
 ---

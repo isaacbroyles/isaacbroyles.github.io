@@ -1,5 +1,6 @@
 ---
 title: "Cool Stuff I Found This Week"
+description: "Weekly roundup: Netflix Hystrix, jekyll-sitemap, the Hydeout theme, and macOS bootstrap scripts."
 last_modified_at: 2018-07-22T23:09:22+00:00
 categories:
   - cool-stuff
