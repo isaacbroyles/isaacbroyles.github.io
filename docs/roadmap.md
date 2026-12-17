@@ -164,7 +164,7 @@ Goals: dark mode, better reading typography, accessible links, and a stronger ho
 
 ## Phase 6: SEO and social sharing
 
-- [ ] **T6.1 Front-matter descriptions** on every post (the excerpt is often "This is all the cool stuff I found this week.").
+- [x] **T6.1 Front-matter descriptions** on every post (the excerpt is often "This is all the cool stuff I found this week.").
 - [ ] **T6.2 Large preview images**
   - `twitter.card: summary_large_image`, an `image` per post, and a branded 1200×630 default OG image replacing `Profile.jpg`.
   - Optional (**Split**): auto-generated per-post OG images with `satori` or `sharp` in CI.

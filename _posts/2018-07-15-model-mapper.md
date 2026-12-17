@@ -1,5 +1,6 @@
 ---
 title: "How to effectively use Model Mapper"
+description: "Practical tips for using ModelMapper in Java: defining PropertyMaps, using TDD for mappings, and unit testing with validate()."
 image: /assets/images/2018-07-15-model-mapper/model-mapper.png
 toc: true
 tags:

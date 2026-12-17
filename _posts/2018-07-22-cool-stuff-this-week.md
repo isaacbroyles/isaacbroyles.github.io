@@ -1,5 +1,6 @@
 ---
 title: "Cool Stuff I Found This Week"
+description: "Weekly roundup: fluent interfaces in C#, the Azure Service Bus ManagementClient, and webpack with ASP.NET Core Razor Pages."
 categories:
   - cool-stuff
 ---
