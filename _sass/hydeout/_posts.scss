@@ -5,7 +5,7 @@
 // Each post is wrapped in `.post` and is used on default and post layouts. Each
 // page is wrapped in `.page` and is only used on the page layout.
 
-article + *, .post-body ~ section, .post-body ~ nav.series, .post-body ~ nav.post-nav {
+article + *, .post-body ~ section, .post-body ~ nav.series, .post-body ~ nav.post-nav, .post-body ~ p.subscribe {
   padding-top: $section-spacing;
   border-top: 1px solid var(--border-color);
   margin-top: $section-spacing;

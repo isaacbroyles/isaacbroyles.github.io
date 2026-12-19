@@ -31,6 +31,9 @@ plugins:
   - jekyll-redirect-from
   - jekyll-sitemap
   - jekyll-seo-tag
+feed:
+  posts_limit: 20
+  tags: true
 jekyll-archives:
   enabled: [tags, categories]
   layout: archive
