@@ -172,7 +172,7 @@ Goals: dark mode, better reading typography, accessible links, and a stronger ho
     - [ ] (a) Template.
     - [ ] (b) Script.
     - [ ] (c) CI step.
-- [ ] **T6.3 Feed improvements**
+- [x] **T6.3 Feed improvements**
   - Tag feeds (`feed: tags: true`), a posts limit, and a visible "Subscribe via RSS" link in the post footer.
 - [ ] **T6.4 JSON-LD Person**
   - Make sure `author` has `name`, `url`, and `image`; `social.links` is already wired via `_plugins/social_links.rb`.
