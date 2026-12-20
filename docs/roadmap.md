@@ -174,8 +174,9 @@ Goals: dark mode, better reading typography, accessible links, and a stronger ho
     - [ ] (c) CI step.
 - [x] **T6.3 Feed improvements**
   - Tag feeds (`feed: tags: true`), a posts limit, and a visible "Subscribe via RSS" link in the post footer.
-- [ ] **T6.4 JSON-LD Person**
+- [x] **T6.4 JSON-LD Person**
   - Make sure `author` has `name`, `url`, and `image`; `social.links` is already wired via `_plugins/social_links.rb`.
+  - Done: `author.image` is set in `_config.yml`. `jekyll-seo-tag` doesn't emit it, so `_includes/custom-head.html` adds a Person JSON-LD block (name, url, image, `sameAs` from `social.links`) on the home and About pages.
 - [ ] **T6.5 Webmaster verification**
   - Confirm the Google and Bing meta tags are still needed; remove them if verified via DNS.
 
