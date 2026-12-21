@@ -182,7 +182,7 @@ Goals: dark mode, better reading typography, accessible links, and a stronger ho
 
 ## Phase 7: Repo, tooling, and authoring
 
-- [ ] **T7.1 Consistent external links**
+- [x] **T7.1 Consistent external links**
   - A `_plugins/external_links.rb` `:post_render` hook adding `target="_blank" rel="noopener"` to links outside `site.url` (or `jekyll-target-blank`); remove inline `{:target}` attributes; update CLAUDE.md.
   - Decide whether you want new tabs at all; the hook makes it a one-line switch.
 - [ ] **T7.2 Affiliate disclosure include**
