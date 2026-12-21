@@ -10,6 +10,6 @@ My name is Isaac Broyles. I started my professional career in software engineeri
 
 <!-- markdownlint-disable MD032 -->
 {% for link in site.data.social %}
-- [{{ link.title }}]({{ link.url }}){:rel="me" target="_blank"}
+- [{{ link.title }}]({{ link.url }}){:rel="me"}
 {% endfor %}
 <!-- markdownlint-enable MD032 -->
