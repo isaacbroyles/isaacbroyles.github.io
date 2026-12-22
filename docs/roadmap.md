@@ -185,7 +185,7 @@ Goals: dark mode, better reading typography, accessible links, and a stronger ho
 - [x] **T7.1 Consistent external links**
   - A `_plugins/external_links.rb` `:post_render` hook adding `target="_blank" rel="noopener"` to links outside `site.url` (or `jekyll-target-blank`); remove inline `{:target}` attributes; update CLAUDE.md.
   - Decide whether you want new tabs at all; the hook makes it a one-line switch.
-- [ ] **T7.2 Affiliate disclosure include**
+- [x] **T7.2 Affiliate disclosure include**
   - `_includes/affiliate-note.html` behind front matter `affiliate: true`; `rel="sponsored"` on affiliate domains (`amzn.to`, `prf.hn`) via the T7.1 hook.
 - [ ] **T7.3 Drafts and post scaffolding**
   - `_drafts/` with `jekyll serve --drafts`; a `bin/new-post "Title"` script writing standard front matter (`title`, `description`, `categories`, `tags`, `image`, `<!--more-->`).

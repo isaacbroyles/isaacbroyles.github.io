@@ -3,9 +3,16 @@
 # Make every link that leaves the site behave the same way, so posts don't need
 # `{:target="_blank"}`. Runs on the rendered HTML, so it covers post bodies,
 # pages, layouts, and includes. Existing `rel` values (e.g. `me`) are kept.
+# Affiliate links also get `rel="sponsored"`.
 module ExternalLinks
   # Set to false to open external links in the same tab.
   NEW_TAB = true
+
+  # Hosts where every link is an affiliate link.
+  AFFILIATE_HOSTS = ["amzn.to", "prf.hn"].freeze
+  # Amazon store links are affiliate links only when they carry an Associates tag.
+  AMAZON_HOST = /(?:\A|\.)amazon\.com\z/.freeze
+  AMAZON_TAG = /[?&;]tag=/.freeze
 
   ANCHOR = /<a\s(?:[^>"']|"[^"]*"|'[^']*')*>/i.freeze
   HREF = /\shref\s*=\s*(["'])(.*?)\1/im.freeze
@@ -20,21 +27,28 @@ module ExternalLinks
     url.to_s[HOST, 1]&.downcase&.delete_prefix("www.")
   end
 
+  def affiliate?(link_host, href)
+    AFFILIATE_HOSTS.include?(link_host) || (link_host.match?(AMAZON_HOST) && href.match?(AMAZON_TAG))
+  end
+
   def process(html, site_host)
     html.gsub(ANCHOR) do |tag|
-      link_host = host(tag[HREF, 2])
-      link_host && link_host != site_host ? decorate(tag) : tag
+      href = tag[HREF, 2]
+      link_host = host(href)
+      link_host && link_host != site_host ? decorate(tag, affiliate?(link_host, href)) : tag
     end
   end
 
-  def decorate(tag)
-    return tag unless NEW_TAB
+  def decorate(tag, sponsored)
+    values = []
+    values << "noopener" if NEW_TAB
+    values << "sponsored" if sponsored
+    return tag if values.empty?
 
-    rel = tag[REL, 2].to_s.split
-    rel |= ["noopener"]
+    rel = tag[REL, 2].to_s.split | values
     rel_attr = %( rel="#{rel.join(' ')}")
     tag = tag.match?(REL) ? tag.sub(REL) { rel_attr } : tag.sub(/\s*>\z/) { "#{rel_attr}>" }
-    tag.match?(TARGET) ? tag : tag.sub(/\s*>\z/) { %( target="_blank">) }
+    !NEW_TAB || tag.match?(TARGET) ? tag : tag.sub(/\s*>\z/) { %( target="_blank">) }
   end
 end
 

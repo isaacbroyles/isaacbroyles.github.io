@@ -8,6 +8,10 @@ layout: default
 <div class="content">
   {% include post-meta.html post=page %}
 
+  {% if page.affiliate %}
+    {% include affiliate-note.html %}
+  {% endif %}
+
   <div class="post-body">
     {{ content }}
     {% include post-tags.html post=page %}
