@@ -8,6 +8,7 @@ permalink: /video-games/2020/06/06/small-form-factor-pc-build-part-2.html
 categories:
   - video-games
 series: "Small Form Factor PC Build"
+affiliate: true
 tags:
   - pc build
   - small form factor
