@@ -1,0 +1,43 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Creates _drafts/<slug>.md with the standard front matter.
+# Usage: bin/new-post "Post Title"
+
+require "json"
+
+title = ARGV.join(" ").strip
+# Drop apostrophes so "Isaac's" becomes "isaacs", not "isaac-s".
+slug = title.downcase.delete("'’").gsub(/[^\p{Alnum}]+/, "-").gsub(/\A-|-\z/, "")
+abort 'Usage: bin/new-post "Post Title"' if slug.empty?
+
+root = File.expand_path("..", __dir__)
+path = File.join("_drafts", "#{slug}.md")
+
+# Blank values fall back to the defaults (e.g. `image` uses the default card).
+# There is no `date`: Jekyll dates drafts by file time, and published posts
+# take their date from the filename.
+post = <<~POST
+  ---
+  title: #{title.to_json}
+  description:
+  categories:
+  tags:
+  image:
+  ---
+
+  Intro, shown as the excerpt.
+
+  <!--more-->
+POST
+
+begin
+  Dir.mkdir(File.join(root, "_drafts")) unless Dir.exist?(File.join(root, "_drafts"))
+  # "wx" fails instead of overwriting an existing draft.
+  File.write(File.join(root, path), post, mode: "wx")
+rescue Errno::EEXIST
+  abort "#{path} already exists"
+end
+
+puts "Created #{path}"
+puts "Preview: bundle exec jekyll serve --drafts"
