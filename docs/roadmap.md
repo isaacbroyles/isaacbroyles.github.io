@@ -187,7 +187,7 @@ Goals: dark mode, better reading typography, accessible links, and a stronger ho
   - Decide whether you want new tabs at all; the hook makes it a one-line switch.
 - [x] **T7.2 Affiliate disclosure include**
   - `_includes/affiliate-note.html` behind front matter `affiliate: true`; `rel="sponsored"` on affiliate domains (`amzn.to`, `prf.hn`) via the T7.1 hook.
-- [ ] **T7.3 Drafts and post scaffolding**
+- [x] **T7.3 Drafts and post scaffolding**
   - `_drafts/` with `jekyll serve --drafts`; a `bin/new-post "Title"` script writing standard front matter (`title`, `description`, `categories`, `tags`, `image`, `<!--more-->`).
 - [ ] **T7.4 README.md** covering setup, `serve`, writing a post, and deploys.
 - [ ] **T7.5 Weekly external link check**
