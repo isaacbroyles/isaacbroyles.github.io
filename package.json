@@ -5,8 +5,8 @@
     "lhci": "lhci collect && node scripts/lhci-scores.mjs && lhci assert"
   },
   "devDependencies": {
-    "@lhci/cli": "0.17.0",
-    "markdownlint-cli2": "0.24.2"
+    "@lhci/cli": "0.18.0",
+    "markdownlint-cli2": "0.25.0"
   },
   "overrides": {
     "re2js": "2.9.1",
