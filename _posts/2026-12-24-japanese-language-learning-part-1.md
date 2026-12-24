@@ -62,7 +62,7 @@ All in all, I think it took me about a month of nightly practice to learn all of
 
 At this point in time, I was also starting to dabble in some other ideas thrown about in the language community. I started watching YouTube videos from [Comprehensible Japanese](https://www.youtube.com/@cijapanese){:target="_blank"} (these are great). I also tried immersing myself in content way above my level. This was something I learned from folks invested in the [AJATT](http://www.alljapaneseallthetime.com/blog/){:target="_blank"} community (which I’ll get more into later), like [Matt vs Japan](https://www.youtube.com/@mattvsjapan){:target="_blank"}. I stripped audio from sources I was familiar with, like cutscenes from Final Fantasy X and XII, and just started listening to it on my commutes and in my free time. At this phase, I found it pretty frustrating, and dropped it after trying it for a few weeks.
 
-From here, the next jumping-off point, and the topic of Part 2, is getting a textbook. A textbook will give you a ton of material to start reading at a very low level, and start teaching you the basics of grammar. 
+From here, the next jumping-off point, and the topic of Part 2, is getting a textbook. A textbook will give you a ton of material to start reading at a very low level, and start teaching you the basics of grammar.
 
 頑張って。またね。
 
