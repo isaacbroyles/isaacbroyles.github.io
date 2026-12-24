@@ -189,7 +189,7 @@ Goals: dark mode, better reading typography, accessible links, and a stronger ho
   - `_includes/affiliate-note.html` behind front matter `affiliate: true`; `rel="sponsored"` on affiliate domains (`amzn.to`, `prf.hn`) via the T7.1 hook.
 - [x] **T7.3 Drafts and post scaffolding**
   - `_drafts/` with `jekyll serve --drafts`; a `bin/new-post "Title"` script writing standard front matter (`title`, `description`, `categories`, `tags`, `image`, `<!--more-->`).
-- [ ] **T7.4 README.md** covering setup, `serve`, writing a post, and deploys.
+- [x] **T7.4 README.md** covering setup, `serve`, writing a post, and deploys.
 - [ ] **T7.5 Weekly external link check**
   - Scheduled workflow running html-proofer with external links, opening an issue on failure.
 - [ ] **T7.6 Pin Actions to SHAs** (Dependabot keeps them current).
