@@ -38,7 +38,7 @@ Again, while this was super helpful, I did a ton of learning outside of the "cla
 
 Reading, writing, listening, speaking. Those are the four distinct language learning skills, and each one may carry a different weight for you.
 
-For me personally, I wanted to get proficient in mainly reading and listening, as one of my personal goals is to play some of my favorite video games in Japanese. Speaking and writing are also important to me, but less of a priority for me personally. 
+For me personally, I wanted to get proficient in mainly reading and listening, as one of my personal goals is to play some of my favorite video games in Japanese. Speaking and writing are also important to me, but less of a priority for me personally.
 
 Figure out what the priority is for you, and tailor your learning to lean into those areas. They build on each other, which is great, but you’ll never get great at speaking if you never do it.
 
@@ -52,7 +52,7 @@ The tool that worked great for me on this, ironically, is one that gets a lot of
 
 I personally think the gamification of alphabet learning in Duolingo for Japanese is great. It also does something really important, which is help you build up a habit of learning. I personally picked a time every night, and “habit stacked” it with other habits I had (read [*Atomic Habits* by James Clear](https://jamesclear.com/atomic-habits){:target="_blank"}). This kept me consistent.
 
-For Duolingo, skip straight to the tab just for learning kana, and you can drill those without doing the lessons. 
+For Duolingo, skip straight to the tab just for learning kana, and you can drill those without doing the lessons.
 
 I eventually dropped Duolingo — it really does suck for anything much beyond learning hiragana and katakana — but used the habit I had built up to review other materials instead.
 
