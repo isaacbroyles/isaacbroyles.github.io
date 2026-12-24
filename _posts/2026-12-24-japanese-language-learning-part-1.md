@@ -1,7 +1,7 @@
 ---
 title: "Japanese Language Learning Part 1"
 description: "A beginner's take on starting Japanese: picking priorities, learning kana with Duolingo, building a study habit, and what didn't work early on."
-image: /assets/images/2026-12-24-japanese-language-learning-part-1/autumn-foliage.jpg
+image: /assets/images/2026-12-24-japanese-language-learning-part-1/autumn-park.jpg
 date: 2026-12-24T16:00:00-0600
 permalink: /japanese/2026/12/24/japanese-language-learning-part-1.html
 categories:
@@ -20,6 +20,8 @@ tags:
 About a year ago I started studying Japanese. I took the JLPT N4 this year (grades are still pending, but I think I did “OK”). I learned a ton throughout the process, and I wanted to share my way of learning and what worked for me.
 
 <!--more-->
+
+{% include figure.html src="/assets/images/2026-12-24-japanese-language-learning-part-1/autumn-park.jpg" alt="Isaac standing under autumn maple trees in a park in Japan" width=1200 height=630 caption="公園を楽しむ" lazy=false %}
 
 One of the things I see a lot of in the language learning community is teachers who have achieved high proficiency sharing what they did to get there. However, I feel like they tend to neglect the earliest stages, and lean into more intermediate or advanced techniques too early.
 
