@@ -1,8 +1,8 @@
 ---
 title: "Japanese Language Learning Part 1"
 description: "A beginner's take on starting Japanese: picking priorities, learning kana with Duolingo, building a study habit, and what didn't work early on."
-date: 2026-12-19T19:00:00-0600
-permalink: /japanese/2026/12/19/japanese-language-learning-part-1.html
+date: 2026-12-24T16:00:00-0600
+permalink: /japanese/2026/12/24/japanese-language-learning-part-1.html
 categories:
   - japanese
 series: "Japanese Language Learning"
