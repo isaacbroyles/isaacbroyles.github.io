@@ -1,6 +1,7 @@
 ---
 title: "Japanese Language Learning Part 1"
 description: "A beginner's take on starting Japanese: picking priorities, learning kana with Duolingo, building a study habit, and what didn't work early on."
+image: /assets/images/2026-12-24-japanese-language-learning-part-1/autumn-foliage.jpg
 date: 2026-12-24T16:00:00-0600
 permalink: /japanese/2026/12/24/japanese-language-learning-part-1.html
 categories:
@@ -30,7 +31,7 @@ So, I thought it’d be a good perspective to hear from a novice on what works f
 
 I was also very lucky to have a great tutor along the way. This was something I got connected to through work, and was able to do during work hours. While this is super valuable, I do think you can do without it.
 
-I met with my tutor once a week, for one hour (with some weeks missed due to a busy work schedule). We would cover basic grammar lessons out of NHK’s [Easy Japanese](https://www.nhk.or.jp/lesson/en/){:target="_blank"} textbook.
+I met with my tutor once a week, for one hour (with some weeks missed due to a busy work schedule). We would cover basic grammar lessons out of NHK’s [Easy Japanese](https://www.nhk.or.jp/lesson/en/) textbook.
 
 Again, while this was super helpful, I did a ton of learning outside of the "classroom." Tutoring is great for guiding what you should be learning when, and for getting some speaking practice. So while it's important, if you can find other ways to supplement those areas, I think you’ll be OK. It also highly depends on your priorities.
 
@@ -48,9 +49,9 @@ I’ve taken a stab at learning a couple of languages now, and I always seem to 
 
 This may sound obvious to a lot of people, but it’s super important to learn the basics of the alphabet as soon as possible. If you rely on romaji for too long, it will build up bad habits and just delay your learning in general.
 
-The tool that worked great for me on this, ironically, is one that gets a lot of hate in the language community: **[Duolingo](https://www.duolingo.com/){:target="_blank"}**.
+The tool that worked great for me on this, ironically, is one that gets a lot of hate in the language community: **[Duolingo](https://www.duolingo.com/)**.
 
-I personally think the gamification of alphabet learning in Duolingo for Japanese is great. It also does something really important, which is help you build up a habit of learning. I personally picked a time every night, and “habit stacked” it with other habits I had (read [*Atomic Habits* by James Clear](https://jamesclear.com/atomic-habits){:target="_blank"}). This kept me consistent.
+I personally think the gamification of alphabet learning in Duolingo for Japanese is great. It also does something really important, which is help you build up a habit of learning. I personally picked a time every night, and “habit stacked” it with other habits I had (read [*Atomic Habits* by James Clear](https://jamesclear.com/atomic-habits)). This kept me consistent.
 
 For Duolingo, skip straight to the tab just for learning kana, and you can drill those without doing the lessons.
 
@@ -60,7 +61,7 @@ All in all, I think it took me about a month of nightly practice to learn all of
 
 ## Making it Stick
 
-At this point in time, I was also starting to dabble in some other ideas thrown about in the language community. I started watching YouTube videos from [Comprehensible Japanese](https://www.youtube.com/@cijapanese){:target="_blank"} (these are great). I also tried immersing myself in content way above my level. This was something I learned from folks invested in the [AJATT](http://www.alljapaneseallthetime.com/blog/){:target="_blank"} community (which I’ll get more into later), like [Matt vs Japan](https://www.youtube.com/@mattvsjapan){:target="_blank"}. I stripped audio from sources I was familiar with, like cutscenes from Final Fantasy X and XII, and just started listening to it on my commutes and in my free time. At this phase, I found it pretty frustrating, and dropped it after trying it for a few weeks.
+At this point in time, I was also starting to dabble in some other ideas thrown about in the language community. I started watching YouTube videos from [Comprehensible Japanese](https://www.youtube.com/@cijapanese) (these are great). I also tried immersing myself in content way above my level. This was something I learned from folks invested in the [AJATT](http://www.alljapaneseallthetime.com/blog/) community (which I’ll get more into later), like [Matt vs Japan](https://www.youtube.com/@mattvsjapan). I stripped audio from sources I was familiar with, like cutscenes from Final Fantasy X and XII, and just started listening to it on my commutes and in my free time. At this phase, I found it pretty frustrating, and dropped it after trying it for a few weeks.
 
 From here, the next jumping-off point, and the topic of Part 2, is getting a textbook. A textbook will give you a ton of material to start reading at a very low level, and start teaching you the basics of grammar.
 
@@ -70,9 +71,9 @@ From here, the next jumping-off point, and the topic of Part 2, is getting a tex
 
 ## References
 
-* [NHK World-Japan, *Easy Japanese* (free lessons and downloadable textbook)](https://www.nhk.or.jp/lesson/en/){:target="_blank"}
-* [Duolingo](https://www.duolingo.com/){:target="_blank"}
-* [James Clear, *Atomic Habits*](https://jamesclear.com/atomic-habits){:target="_blank"}
-* [Comprehensible Japanese (YouTube)](https://www.youtube.com/@cijapanese){:target="_blank"}
-* [AJATT: All Japanese All The Time](http://www.alljapaneseallthetime.com/blog/){:target="_blank"}
-* [Matt vs Japan (YouTube)](https://www.youtube.com/@mattvsjapan){:target="_blank"}
+* [NHK World-Japan, *Easy Japanese* (free lessons and downloadable textbook)](https://www.nhk.or.jp/lesson/en/)
+* [Duolingo](https://www.duolingo.com/)
+* [James Clear, *Atomic Habits*](https://jamesclear.com/atomic-habits)
+* [Comprehensible Japanese (YouTube)](https://www.youtube.com/@cijapanese)
+* [AJATT: All Japanese All The Time](http://www.alljapaneseallthetime.com/blog/)
+* [Matt vs Japan (YouTube)](https://www.youtube.com/@mattvsjapan)
