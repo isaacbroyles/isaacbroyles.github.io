@@ -1,4 +1,4 @@
-# Content of /japanese-timeline/, in display order. The map draws itself from
+# Content of /japanese-learning-curriculum/, in display order. The map draws itself from
 # this list: one region per part, one landmark per resource.
 #
 # Part:      id, name, level, theme (town, forest, city or fog), intro,
@@ -6,7 +6,7 @@
 #            ahead: true for a part not reached yet. The traveller camps just
 #            before the first one, under "I'm here now".
 # Resource:  id, title, url (optional), note, landmark (a drawing from
-#            _includes/timeline/art.js: school, kana, cairn, screen, tower,
+#            _includes/curriculum/art.js: school, kana, cairn, screen, tower,
 #            pool, swamp, book, arcade, board, cards, chest, dojo, gate, castle
 #            or handheld), exit: true to stand across the road out of the part.
 - id: part-1

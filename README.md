@@ -49,8 +49,8 @@ Also worth knowing:
 - `toc: true` adds a table of contents, `series: <name>` links the parts of a
   series, and `affiliate: true` shows the affiliate disclosure.
 - Write external links as plain Markdown. A plugin makes them open in a new tab.
-- Add resources to the [Japanese timeline](https://www.isaacbroyles.com/japanese-timeline/)
-  in `_data/japanese_timeline.yml`. The map redraws itself to fit.
+- Add resources to the [Japanese learning curriculum](https://www.isaacbroyles.com/japanese-learning-curriculum/)
+  in `_data/japanese_curriculum.yml`. The map redraws itself to fit.
 - Wrap literal Liquid syntax, such as `${{ }}`, in
   `{% raw %}...{% endraw %}`.
 
