@@ -81,6 +81,10 @@ on the median using the thresholds in `lighthouserc.json`:
 
 If the CI job is flaky, raise `numberOfRuns` to 5 before loosening a threshold.
 
+External links aren't checked on pull requests. `.github/workflows/link-check.yml`
+checks them every Monday (or on demand from the Actions tab) and opens an issue if
+any fail.
+
 ## Deploy
 
 Pushing to `master` runs `.github/workflows/pages.yml`, which builds the site

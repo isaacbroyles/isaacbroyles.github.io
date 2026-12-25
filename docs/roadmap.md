@@ -190,8 +190,9 @@ Goals: dark mode, better reading typography, accessible links, and a stronger ho
 - [x] **T7.3 Drafts and post scaffolding**
   - `_drafts/` with `jekyll serve --drafts`; a `bin/new-post "Title"` script writing standard front matter (`title`, `description`, `categories`, `tags`, `image`, `<!--more-->`).
 - [x] **T7.4 README.md** covering setup, `serve`, writing a post, and deploys.
-- [ ] **T7.5 Weekly external link check**
+- [x] **T7.5 Weekly external link check**
   - Scheduled workflow running html-proofer with external links, opening an issue on failure.
+  - Implemented in `.github/workflows/link-check.yml`: Mondays and on manual dispatch. Later failures comment on the open issue instead of opening another. It skips the site's own absolute URLs and the font `preconnect` hosts, and ignores 403, 429, and 999 (bot blocking).
 - [ ] **T7.6 Pin Actions to SHAs** (Dependabot keeps them current).
 - [ ] **T7.7 Privacy-friendly analytics**
   - Consider Plausible, GoatCounter, or Cloudflare Web Analytics instead of GA4; if keeping GA4, add a `/privacy` page.
