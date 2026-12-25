@@ -1,0 +1,53 @@
+:root{color-scheme:dark;--ink:#eee9dc;--soft:#b4c0d4;--gold:#e6c27e;--win:linear-gradient(#2b3a5e,#17213f 55%,#0b1026)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#080c1c;color:var(--ink);font:16px/1.5 DotGothic16,"Hiragino Kaku Gothic ProN",Menlo,monospace;overflow-x:clip}
+h1,h2,h3,ul{font-weight:400;line-height:1.25;margin:0;padding:0;text-wrap:balance}
+a{color:var(--gold);text-underline-offset:.22em}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+h2:focus{outline:none}
+#trip{position:relative}
+#stage{position:sticky;top:0;height:100vh;height:100lvh;margin-bottom:-100vh;margin-bottom:-100lvh;overflow:hidden;background:#080c1c}
+#art{position:absolute;inset:0;width:100%;height:100%;display:block}
+section{position:relative;pointer-events:none}
+#title{min-height:125vh;min-height:125svh}
+.words{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 24px max(34px,5vh);pointer-events:auto;text-shadow:0 2px 0 #05070f,0 0 18px #05070f}
+#cover{display:none}
+h1{font:600 clamp(40px,11.5vw,54px)/.98 "Cormorant Garamond","Hoefler Text",Garamond,serif;letter-spacing:-.01em;max-width:8.5em}
+.words p{color:var(--gold);font:500 19px/1.35 "Cormorant Garamond","Hoefler Text",Garamond,serif;margin:14px 0 0}
+.part{display:flex;flex-direction:column;align-items:center;padding:0 14px}
+.win,footer,#names a,#names i,#skip{background:var(--win);border:2px solid #d9d8d0;box-shadow:inset 0 0 0 2px #56688f,0 0 0 2px #05070f}
+.win{pointer-events:auto;border-radius:9px;padding:16px 18px 18px;width:100%;max-width:520px;text-shadow:1px 1px #04060f}
+/* the first window waits at the foot of the screen, so the place is seen before the list */
+.plate{margin-top:calc(100vh - 260px);margin-top:calc(100svh - 260px)}
+.list{margin:46vh 0 62vh}
+.num{color:var(--gold)}
+.win p{margin:0}
+.win h2{font-size:25px}
+.win h2+p{margin-top:8px}
+.list ul{list-style:none;display:grid;gap:13px}
+.list h3{font-size:18px}
+.list h3 a{color:var(--ink);text-decoration-color:var(--gold)}
+.list li p{color:var(--soft);font-size:15px;line-height:1.4;margin-top:2px}
+.list .more{border-top:2px solid #56688f;margin-top:16px;padding-top:12px}
+#more{min-height:150vh;min-height:150svh}
+#skip{position:fixed;z-index:3;top:max(12px,env(safe-area-inset-top,0px));right:12px;min-height:44px;display:flex;align-items:center;padding:0 14px;border-radius:7px;color:var(--ink);font-size:15px;text-decoration:none}
+#end{min-height:220vh;min-height:220svh}
+#names{position:absolute;inset:0;visibility:hidden}
+#names a,#names i{position:absolute;left:0;top:0;width:max-content;color:var(--ink);border-width:1px;border-radius:5px;padding:4px 8px 5px;font-size:13px;line-height:1.24;text-decoration:none;box-shadow:0 0 0 1px #05070f;pointer-events:auto}
+#names a{max-width:min(46vw,300px)}
+#names b{display:block;font-weight:400;color:var(--gold)}
+#names span{display:block}
+#names i{font-style:normal;padding:1px 6px 2px;color:var(--gold);pointer-events:none}
+#names a:hover b{text-decoration:underline}
+footer{position:relative;padding:32px max(16px,6vw) 44px;text-align:center;border-width:2px 0 0}
+footer p{margin:0 auto 6px;max-width:60ch}
+@media(min-width:800px){
+.words{padding:0 6vw 9vh}h1{font-size:clamp(56px,6.4vw,92px)}.words p{font-size:24px}
+.part{align-items:flex-start;padding:0 6vw}.win{max-width:440px;padding:22px 26px 24px}
+.plate{margin-top:36vh}.list{margin:38vh 0 60vh}
+.win h2{font-size:32px}.list h3{font-size:20px}.list li p{font-size:16px}.list ul{gap:14px}
+#names a,#names i{font-size:16px;line-height:1.35}#names a{padding:8px 14px 10px}}
+.still #trip{display:flex;flex-direction:column}.still #title{order:-1;min-height:80vh}.still #stage{position:relative;margin-bottom:24px}.still #cover{display:block;position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}.still .words{position:relative;height:80vh}
+.still .plate,.still .list{margin:0 0 14px;min-height:0}.still #more,.still #end{min-height:0}.still #skip{display:none}
+@media(max-width:799px){.still #names a span{display:none}.still #names a{max-width:none}}
