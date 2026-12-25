@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080c1c" />
+  {% include google-analytics.html %}
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DotGothic16&display=swap" />
+  <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/timeline.css" />
+  <script src="{{ site.baseurl }}/assets/js/timeline.js" defer></script>
+  {% include favicons.html %}
+  {% include custom-head.html %}
+</head>
+<body>
+  <a id="skip" href="#end">See the whole map</a>
+  <main id="trip">
+    <div id="stage"><canvas id="art" aria-hidden="true"></canvas><nav id="names" aria-label="Every part of the map"></nav></div>
+
+    <section id="title"><canvas id="cover" aria-hidden="true"></canvas><div class="words"><h1>{{ page.title }}</h1><p>Scroll down to begin</p></div></section>
+    {% for part in site.data.japanese_timeline %}
+    <section class="part" id="{{ part.id }}" data-part="{{ part.name }}"{% if part.level %} data-level="{{ part.level }}"{% endif %} data-theme="{{ part.theme }}"{% if part.ahead %} data-ahead{% endif %}>
+      <div class="win plate">
+        {% if part.level %}<p class="num">{{ part.name }}</p>{% endif %}
+        <h2 tabindex="-1">{{ part.level | default: part.name }}</h2>
+        <p>{{ part.intro }}</p>
+      </div>
+      {% if part.resources %}
+      <div class="win list">
+        <ul>
+          {% for item in part.resources %}
+          <li id="{{ item.id }}" data-icon="{{ item.landmark }}"{% if item.exit %} data-exit{% endif %}>
+            <h3>{% if item.url %}<a href="{{ item.url }}">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}</h3>
+            <p>{{ item.note }}</p>
+          </li>
+          {% endfor %}
+        </ul>
+        {% if part.post %}<p class="more"><a href="{{ site.baseurl }}{{ part.post.url }}">{{ part.post.title }}</a></p>{% endif %}
+      </div>
+      {% endif %}
+    </section>
+    {% endfor %}
+    <section id="end"></section>
+  </main>
+  <footer>
+    <p>Tap a part on the map to go back to it.</p>
+    <p><a href="{{ site.baseurl }}/">Back to the blog</a></p>
+    <p lang="ja">またね。</p>
+  </footer>
+</body>
+</html>

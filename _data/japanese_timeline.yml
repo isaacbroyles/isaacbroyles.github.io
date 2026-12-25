@@ -1,0 +1,119 @@
+# Content of /japanese-timeline/, in display order. The map draws itself from
+# this list: one region per part, one landmark per resource.
+#
+# Part:      id, name, level, theme (town, forest, city or fog), intro,
+#            post (optional link shown under the list),
+#            ahead: true for a part not reached yet. The traveller camps just
+#            before the first one, under "I'm here now".
+# Resource:  id, title, url (optional), note, landmark (a drawing from
+#            _includes/timeline/art.js: school, kana, cairn, screen, tower,
+#            pool, swamp, book, arcade, board, cards, chest, dojo, gate, castle
+#            or handheld), exit: true to stand across the road out of the part.
+- id: part-1
+  name: Part 1
+  level: Absolute beginner
+  theme: town
+  intro: About a year ago I started studying Japanese. One of my goals is to play some of my favorite video games in Japanese.
+  post:
+    title: Read the Part 1 post
+    url: /japanese/2026/12/24/japanese-language-learning-part-1.html
+  resources:
+    - id: easy-japanese
+      title: NHK Easy Japanese
+      url: https://www.nhk.or.jp/lesson/en/
+      landmark: school
+      note: Free lessons with a textbook. My tutor and I took grammar from it, an hour a week.
+    - id: duolingo
+      title: Duolingo
+      url: https://www.duolingo.com/
+      landmark: kana
+      note: I learned hiragana and katakana here in about a month, then dropped it.
+    - id: atomic-habits
+      title: Atomic Habits
+      url: https://jamesclear.com/atomic-habits
+      landmark: cairn
+      note: I “habit stacked” Japanese with habits I already had, same time every night.
+    - id: comprehensible-japanese
+      title: Comprehensible Japanese
+      url: https://www.youtube.com/@nijapanese
+      landmark: screen
+      note: Videos in slow, simple Japanese, now called Natural Japanese. They're great.
+    - id: matt-vs-japan
+      title: Matt vs Japan
+      url: https://www.youtube.com/@mattvsjapan
+      landmark: tower
+      note: One of the places I picked up the idea of immersion.
+    - id: ajatt
+      title: AJATT
+      url: http://www.alljapaneseallthetime.com/blog/
+      landmark: pool
+      note: The blog behind the immersion community I learned from.
+    - id: game-audio
+      title: Game audio
+      landmark: swamp
+      note: Final Fantasy X and XII cutscenes. Way above my level, so I stopped after a few weeks.
+
+- id: part-2
+  name: Part 2
+  level: Beginner
+  theme: forest
+  intro: The textbook stage. The Part 2 post is on its way.
+  resources:
+    - id: genki
+      title: Genki I
+      url: https://genki3.japantimes.co.jp/en/intro/
+      landmark: book
+      note: The textbook I used at this stage. It takes you to about JLPT N5.
+    - id: game-gengo
+      title: Game Gengo
+      url: https://www.youtube.com/watch?v=AlvQCc6Nvm0
+      landmark: arcade
+      note: Genki I's grammar in one free video, with clips from video games.
+    - id: tokini-andy
+      title: ToKini Andy
+      url: https://www.youtube.com/playlist?list=PLA_RcUI8km1NMhiEebcbqdlcHv_2ngbO2
+      landmark: board
+      note: A free video for each Genki I lesson. I watched it alongside the book.
+    - id: anki
+      title: Anki
+      url: https://apps.ankiweb.net/
+      landmark: cards
+      note: Flashcards that come back when they're due. I used it for vocabulary.
+    - id: kaishi
+      title: Kaishi 1.5k
+      url: https://github.com/donkuri/Kaishi
+      landmark: chest
+      note: "The Anki deck I used: about 1,500 basic words, with audio."
+    - id: bunpro
+      title: Bunpro
+      url: https://bunpro.jp/
+      landmark: dojo
+      note: Fill in the blank reviews. I used it to drill grammar.
+    - id: n4
+      title: JLPT N4
+      landmark: gate
+      exit: true
+      note: I took it in 2026.
+
+- id: part-3
+  name: Part 3
+  level: Intermediate
+  theme: city
+  ahead: true
+  intro: I'm somewhere between beginner and intermediate right now, so this part has only just started.
+  resources:
+    - id: dragon-quest-iii
+      title: Dragon Quest III HD-2D Remake
+      url: https://store.steampowered.com/app/2701660/DRAGON_QUEST_III_HD2D_Remake/
+      landmark: castle
+      note: The game I'm playing in Japanese now. The reading feels comfortable.
+    - id: playtranslate
+      title: PlayTranslate
+      url: https://github.com/dominostars/playtranslate
+      landmark: handheld
+      note: Reads the text on my game screen so I can look up words. I mostly use it on an AYN Thor with DroidDeck.
+
+- id: more
+  name: More to come
+  theme: fog
+  intro: I'll keep adding parts and resources as I go.
