@@ -67,6 +67,8 @@ At this point in time, I was also starting to dabble in some other ideas thrown 
 
 From here, the next jumping-off point, and the topic of Part 2, is getting a textbook. A textbook will give you a ton of material to start reading at a very low level, and start teaching you the basics of grammar.
 
+I’m keeping all the resources from this series in one place, my [Japanese Learning Curriculum](/japanese-learning-curriculum/), and I’ll add to it as I go.
+
 頑張って。またね。
 
 ---
