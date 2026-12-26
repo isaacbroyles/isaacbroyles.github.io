@@ -193,7 +193,8 @@ Goals: dark mode, better reading typography, accessible links, and a stronger ho
 - [x] **T7.5 Weekly external link check**
   - Scheduled workflow running html-proofer with external links, opening an issue on failure.
   - Implemented in `.github/workflows/link-check.yml`: Mondays and on manual dispatch. Later failures comment on the open issue instead of opening another. It skips the site's own absolute URLs and the font `preconnect` hosts, and ignores 403, 429, and 999 (bot blocking).
-- [ ] **T7.6 Pin Actions to SHAs** (Dependabot keeps them current).
+- [x] **T7.6 Pin Actions to SHAs** (Dependabot keeps them current).
+  - Every `uses:` in `.github/workflows/` names a full commit SHA with the release version in a trailing comment, which Dependabot's `github-actions` updates rewrite together.
 - [ ] **T7.7 Privacy-friendly analytics**
   - Consider Plausible, GoatCounter, or Cloudflare Web Analytics instead of GA4; if keeping GA4, add a `/privacy` page.
 - [x] **T7.8 Declare the Claude Code plugin marketplace**
