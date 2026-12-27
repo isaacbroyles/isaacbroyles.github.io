@@ -195,8 +195,9 @@ Goals: dark mode, better reading typography, accessible links, and a stronger ho
   - Implemented in `.github/workflows/link-check.yml`: Mondays and on manual dispatch. Later failures comment on the open issue instead of opening another. It skips the site's own absolute URLs and the font `preconnect` hosts, and ignores 403, 429, and 999 (bot blocking).
 - [x] **T7.6 Pin Actions to SHAs** (Dependabot keeps them current).
   - Every `uses:` in `.github/workflows/` names a full commit SHA with the release version in a trailing comment, which Dependabot's `github-actions` updates rewrite together.
-- [ ] **T7.7 Privacy-friendly analytics**
+- [x] **T7.7 Privacy-friendly analytics**
   - Consider Plausible, GoatCounter, or Cloudflare Web Analytics instead of GA4; if keeping GA4, add a `/privacy` page.
+  - Kept GA4 (switching needs a new account) and added `/privacy/` (`privacy.md`), linked from the sidebar footer and the curriculum page.
 - [x] **T7.8 Declare the Claude Code plugin marketplace**
   - Add `extraKnownMarketplaces` for `ai-sdlc` (`isaacbroyles/ai-sdlc`) to `.claude/settings.json`, so the `git-workflow@ai-sdlc` entry in `enabledPlugins` resolves on a fresh clone.
   - Document the manual install in CLAUDE.md for anyone who dismisses the prompt.
