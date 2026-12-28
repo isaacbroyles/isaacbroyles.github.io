@@ -1,0 +1,27 @@
+{%- comment -%}
+  One card on /projects/. Fields are documented in _data/projects.yml.
+{%- endcomment -%}
+{%- assign project = include.project -%}
+{%- assign project_url = project.url -%}
+{%- unless project_url contains "://" -%}
+  {%- assign project_url = project_url | relative_url -%}
+{%- endunless -%}
+<li class="project-card">
+  {%- if project.image %}
+  <img class="project-card-image" src="{{ project.image | relative_url }}" alt="" width="{{ project.width }}" height="{{ project.height }}" loading="lazy" decoding="async">
+  {%- endif %}
+  <h2 class="project-card-title">
+    <a class="project-card-link" href="{{ project_url }}">{{ project.title | escape }}</a>
+  </h2>
+  <p>{{ project.description | escape }}</p>
+  {%- if project.tags %}
+  <ul class="project-card-tags" aria-label="Built with">
+    {%- for tag in project.tags %}
+    <li>{{ tag | escape }}</li>
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+  {%- if project.repo %}
+  <a class="project-card-repo" href="{{ project.repo }}">Source<span class="visually-hidden"> code for {{ project.title | escape }}</span></a>
+  {%- endif %}
+</li>
