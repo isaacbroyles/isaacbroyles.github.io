@@ -1,0 +1,87 @@
+@use "variables" as *;
+
+// Cards on /projects/. As with post cards, the title link covers the whole
+// card and the source link sits above it.
+.project-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: $section-spacing;
+  padding-left: 0;
+  list-style: none;
+}
+
+.project-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  transition: border-color .15s;
+
+  &:hover,
+  &:focus-within {
+    border-color: var(--link-color);
+  }
+
+  .project-card-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    margin-bottom: 1rem;
+    border-radius: 4px;
+  }
+
+  .project-card-title {
+    margin-top: 0;
+    font-size: 1.25rem;
+  }
+
+  .project-card-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .project-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem .5rem;
+    padding-left: 0;
+    list-style: none;
+    font-size: .875rem;
+    color: var(--muted);
+
+    li {
+      margin: 0;
+      padding: 0 .5rem;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+    }
+  }
+
+  .project-card-repo {
+    position: relative;
+    z-index: 1;
+    align-self: flex-start;
+    margin-top: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card {
+    transition: none;
+  }
+}
+
+// Text for screen readers only
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

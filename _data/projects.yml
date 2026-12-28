@@ -1,0 +1,15 @@
+# Cards on /projects/, listed in this order.
+#
+#   title        (required)
+#   description  (required) a sentence or two of plain text
+#   url          (required) where the title links: a site path or a full URL
+#   repo         (optional) source code URL, shown as "Source"
+#   tags         (optional) list of short labels
+#   image        (optional) path under assets/images/; decorative, shown above the title
+#   width        (required with image) intrinsic width in px
+#   height       (required with image) intrinsic height in px
+- title: isaacbroyles.com
+  description: This site, built with Jekyll and a vendored copy of the Hydeout theme, and deployed to GitHub Pages with GitHub Actions.
+  url: /
+  repo: https://github.com/isaacbroyles/isaacbroyles.github.io
+  tags: [Jekyll, GitHub Pages]
