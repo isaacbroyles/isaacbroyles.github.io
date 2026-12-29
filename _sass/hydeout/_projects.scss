@@ -10,6 +10,13 @@
   list-style: none;
 }
 
+// Cancel the space that .content puts between list items, which would push every
+// card and tag after the first out of line.
+.project-list .project-card + .project-card,
+.project-list .project-card-tags li + li {
+  margin-top: 0;
+}
+
 .project-card {
   position: relative;
   display: flex;

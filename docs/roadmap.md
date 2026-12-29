@@ -204,10 +204,11 @@ Goals: dark mode, better reading typography, accessible links, and a stronger ho
 
 ## Phase 8: Beyond the blog
 
-- [ ] **T8.1 Projects page** (`/projects/`) (**Split**)
+- [x] **T8.1 Projects page** (`/projects/`) (**Split**)
   - [x] (a) `_data/projects.yml` (or a `_projects` collection) and card layout.
     - `/projects/` (`projects.html`) renders `_data/projects.yml` through `_includes/project-card.html`, seeded with one entry for this site. (b) adds the rest and the `_data/nav.yml` link.
-  - [ ] (b) Content.
+  - [x] (b) Content.
+    - Four cards for public work (this site, the Japanese curriculum, ai-sdlc, and the Cassandra Terraform module), and a Projects link in the sidebar.
 - [ ] ~~**T8.2 Art gallery** (`/art/`)~~ Replaced by Phase 9: `/art/` becomes a filtered view of the `_photos` collection (T9.4), with the lightbox in T9.5 and content from the Instagram sync (T9.8).
 - [ ] **T8.3 `/now` page.**
 - [ ] **T8.4 `/uses` page**, linking the PC build posts.

@@ -13,3 +13,15 @@
   url: /
   repo: https://github.com/isaacbroyles/isaacbroyles.github.io
   tags: [Jekyll, GitHub Pages]
+- title: Japanese Learning Curriculum
+  description: The resources I've used to learn Japanese so far, in the order I used them, on a scrolling pixel art map.
+  url: /japanese-learning-curriculum/
+  tags: [Japanese, Pixel art]
+- title: ai-sdlc
+  description: A plugin marketplace of agent skills for Claude Code, including a GitHub flow skill for branches, pull requests, CI, and merges.
+  url: https://github.com/isaacbroyles/ai-sdlc
+  tags: [Claude Code, Agent skills]
+- title: Cassandra on Azure
+  description: A Terraform module for running Cassandra on Azure Resource Manager, using Terraform and Packer.
+  url: https://github.com/isaacbroyles/terraform-azurerm-cassandra
+  tags: [Terraform, Packer, Azure]
