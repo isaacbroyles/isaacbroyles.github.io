@@ -255,7 +255,7 @@ tags: [landscape, film]          # from hashtags
 The body is the caption with hashtags removed.
 
 - [x] **T9.0 Add Phase 9 to the roadmap.**
-- [ ] **T9.1 `_photos` collection and schema**
+- [x] **T9.1 `_photos` collection and schema**
   - `_config.yml`: `collections: photos: output: true, permalink: /photos/:name/`, plus a `defaults` entry with `layout: photo`.
   - Document the front matter above in `docs/photos.md`. Add one hand-written sample entry under `_photos/` with an image in `assets/photos/sample/`; T9.8 deletes it.
   - Done when: `bundle exec jekyll build` outputs `/photos/<sample>/index.html`.
