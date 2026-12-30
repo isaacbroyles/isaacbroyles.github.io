@@ -8,20 +8,16 @@
 #   image        (optional) path under assets/images/; decorative, shown above the title
 #   width        (required with image) intrinsic width in px
 #   height       (required with image) intrinsic height in px
-- title: isaacbroyles.com
-  description: This site, built with Jekyll and a vendored copy of the Hydeout theme, and deployed to GitHub Pages with GitHub Actions.
-  url: /
-  repo: https://github.com/isaacbroyles/isaacbroyles.github.io
-  tags: [Jekyll, GitHub Pages]
 - title: Japanese Learning Curriculum
   description: The resources I've used to learn Japanese so far, in the order I used them, on a scrolling pixel art map.
   url: /japanese-learning-curriculum/
   tags: [Japanese, Pixel art]
 - title: ai-sdlc
-  description: A plugin marketplace of agent skills for Claude Code, including a GitHub flow skill for branches, pull requests, CI, and merges.
+  description: Claude Code plugins I put together to take an app from an idea to a release, one small pull request at a time.
   url: https://github.com/isaacbroyles/ai-sdlc
   tags: [Claude Code, Agent skills]
-- title: Cassandra on Azure
-  description: A Terraform module for running Cassandra on Azure Resource Manager, using Terraform and Packer.
-  url: https://github.com/isaacbroyles/terraform-azurerm-cassandra
-  tags: [Terraform, Packer, Azure]
+- title: isaacbroyles.com
+  description: This site, built with Jekyll and a vendored copy of the Hydeout theme, and deployed to GitHub Pages with GitHub Actions.
+  url: /
+  repo: https://github.com/isaacbroyles/isaacbroyles.github.io
+  tags: [Jekyll, GitHub Pages]
