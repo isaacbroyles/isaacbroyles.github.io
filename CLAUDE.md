@@ -54,6 +54,7 @@ The project uses the `git-workflow` plugin (the `git-workflow:github-flow` skill
 - The sidebar's primary links (Home, Blog, Art, Projects, About) come from `_data/nav.yml`; curated categories not marked `primary: true` in `_data/categories.yml` are listed below them. Sidebar social icons are the entries in `_data/social.yml` with `sidebar: true`; every entry is listed on the About page and in the SEO `sameAs` data.
 - Write external links as plain Markdown: `_plugins/external_links.rb` adds `target="_blank"` and `rel="noopener"` at build time to any link leaving `url`'s host (`www.` ignored), so don't add `{:target}` by hand. Set `NEW_TAB = false` there to keep links in the same tab. Set `affiliate: true` in the front matter of a post with affiliate links to show the disclosure from `_includes/affiliate-note.html`. The same plugin adds `rel="sponsored"` to `amzn.to`, `prf.hn`, and tagged `amazon.com` links (add new affiliate networks to `AFFILIATE_HOSTS` there).
 - Cards on `/projects/` come from `_data/projects.yml` (fields are documented at the top of the file).
+- Photos synced from Instagram (roadmap Phase 9) are the `_photos` collection, published at `/photos/<filename>/`, with images in `assets/photos/<id>/`. The front matter is documented in `docs/photos.md`.
 - Images go in `assets/images/`; the default social/SEO image is set via `defaults` in `_config.yml`.
 
 ## Site wiring

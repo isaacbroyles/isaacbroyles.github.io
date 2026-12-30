@@ -5,6 +5,10 @@ repository: "isaacbroyles/isaacbroyles.github.io"
 include: [".well-known"]
 exclude: ["CLAUDE.md", "README.md", "docs","LICENSE.md", ".markdownlint.json", "Gemfile", "Gemfile.lock", "package.json", "package-lock.json", "lighthouserc.json", "scripts", "bin", ".lighthouseci", "node_modules", "vendor/bundle/", "vendor/cache/", "vendor/gems/", "vendor/ruby/"]
 paginate: 5
+collections:
+  photos:
+    output: true
+    permalink: /photos/:name/
 url: "https://www.isaacbroyles.com"
 author:
   name: Isaac Broyles
@@ -52,6 +56,11 @@ defaults:
     values:
       layout: post
       excerpt_separator: <!--more-->
+  - scope:
+      path: ""
+      type: photos
+    values:
+      layout: photo
 
 # Table of contents (`toc: true` in a post) lists h2 and h3 only.
 kramdown:
