@@ -5,7 +5,7 @@ Each Instagram post has one file in the `_photos` collection, published at `/pho
 ## Files
 
 - Post: `_photos/YYYY-MM-DD-<shortcode>.md`
-- Images: `assets/photos/<id>/`, one folder per image, where `<id>` matches `images[].id`
+- Images: `assets/photos/<id>/`, one folder per image, where `<id>` matches `images[].id`. Each folder holds `480`, `960`, and `1440` variants as `.webp` and `.jpg`, never upscaled
 
 ## Front matter
 
@@ -40,6 +40,10 @@ tags: [landscape, film]
 
 The body is the caption with the hashtags removed.
 
+## Page layout
+
+`_layouts/photo.html` renders each image with `_includes/photo-picture.html`, then the caption, date, Instagram link, and tags, marked up as an [h-entry](https://microformats.org/wiki/h-entry). Tag pages are built from blog posts only, so a tag links to `/tag/<tag>/` only when a post uses it.
+
 ## Sample entry
 
-`_photos/2020-06-06-sample.md` is a hand-written placeholder with one image, `assets/photos/sample/960.jpg`. It sets `sitemap: false`, and the backfill (T9.8) deletes it.
+`_photos/2020-06-06-sample.md` is a hand-written placeholder with one 960px image in `assets/photos/sample/` (so it has no `1440` variants). It sets `sitemap: false`, and the backfill (T9.8) deletes it.
