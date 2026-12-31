@@ -77,6 +77,16 @@
   }
 }
 
+// Steam cards on /now/: covers are 460x215 and hold the game's logo, so don't crop them.
+.steam-list .project-card-image {
+  aspect-ratio: 460 / 215;
+}
+
+.steam-checked {
+  font-size: .875rem;
+  color: var(--muted);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .project-card {
     transition: none;

@@ -1,0 +1,26 @@
+{%- comment -%}
+  Games played on Steam in the last two weeks. _data/steam.json is written at
+  deploy time by scripts/steam-recent.mjs; without it this renders nothing.
+{%- endcomment -%}
+{%- assign steam = site.data.steam -%}
+{%- if steam -%}
+{%- if steam.games.size > 0 -%}
+<p>Here&rsquo;s what I&rsquo;ve played on Steam in the last two weeks:</p>
+<ul class="project-list steam-list">
+  {%- for game in steam.games %}
+  <li class="project-card">
+    {%- if game.image %}
+    <img class="project-card-image" src="{{ game.image | relative_url }}" alt="" width="460" height="215" loading="lazy" decoding="async">
+    {%- endif %}
+    <h3 class="project-card-title">
+      <a class="project-card-link" href="{{ game.url }}">{{ game.name | escape }}</a>
+    </h3>
+    <p>{{ game.hours }} hours</p>
+  </li>
+  {%- endfor %}
+</ul>
+{%- else -%}
+<p>I haven&rsquo;t played anything on Steam in the last two weeks.</p>
+{%- endif %}
+<p class="steam-checked">From Steam, checked {{ steam.checked }}.</p>
+{%- endif -%}
