@@ -210,8 +210,9 @@ Goals: dark mode, better reading typography, accessible links, and a stronger ho
   - [x] (b) Content.
     - Three cards for public work (the Japanese curriculum, ai-sdlc, and this site), and a Projects link in the sidebar.
 - [ ] ~~**T8.2 Art gallery** (`/art/`)~~ Replaced by Phase 9: `/art/` becomes a filtered view of the `_photos` collection (T9.4), with the lightbox in T9.5 and content from the Instagram sync (T9.8).
-- [ ] **T8.3 `/now` page.**
-- [ ] **T8.4 `/uses` page**, linking the PC build posts.
+- [x] **T8.3 `/now` page.**
+  - Steam cards come from `scripts/steam-recent.mjs`, which `pages.yml` runs on every deploy and once a day. It needs the `STEAM_API_KEY` and `STEAM_PROFILE` repo secrets; without them the page leaves the cards out.
+- [x] **T8.4 `/uses` page**, linking the PC build posts.
 - [ ] **T8.5 Notes/TIL collection** (`_notes`) for short-form posts like "Cool Stuff This Week", so long-form articles stand out.
 - [ ] **T8.6 Comments (optional)** via giscus in `post.html` behind `comments: true`.
 

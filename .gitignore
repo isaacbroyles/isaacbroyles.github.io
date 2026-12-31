@@ -4,3 +4,7 @@ _site
 node_modules
 
 .lighthouseci/
+
+# Written at deploy time by scripts/steam-recent.mjs
+_data/steam.json
+assets/images/steam/

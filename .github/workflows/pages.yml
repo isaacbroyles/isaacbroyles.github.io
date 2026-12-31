@@ -3,6 +3,9 @@ name: Deploy Jekyll site to Pages
 on:
   push:
     branches: [master]
+  # Daily rebuild (5:17 or 6:17 AM Central) to refresh the Steam cards on /now/.
+  schedule:
+    - cron: "17 11 * * *"
   workflow_dispatch:
 
 permissions:
@@ -30,6 +33,13 @@ jobs:
 
       - id: pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      # Never fails the deploy: without the data, /now/ leaves the cards out.
+      - name: Fetch recently played Steam games
+        run: node scripts/steam-recent.mjs
+        env:
+          STEAM_API_KEY: ${{ secrets.STEAM_API_KEY }}
+          STEAM_PROFILE: ${{ secrets.STEAM_PROFILE }}
 
       - name: Build with Jekyll
         run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
