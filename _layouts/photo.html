@@ -1,5 +1,44 @@
 ---
-layout: page
+layout: default
 ---
 
-{{ content }}
+<header>
+  <h1 class="page-title">{{ page.title }}</h1>
+</header>
+<div class="content h-entry">
+  <data class="p-name" value="{{ page.title | escape }}"></data>
+
+  {% for image in page.images %}
+    {% assign lazy = true %}
+    {% if forloop.first %}{% assign lazy = false %}{% endif %}
+    <figure class="photo-figure">
+      {% include photo-picture.html image=image class="u-photo" sizes="(min-width: 49rem) 40rem, 100vw" lazy=lazy %}
+    </figure>
+  {% endfor %}
+
+  <div class="photo-caption e-content">
+    {{ content }}
+  </div>
+
+  <p class="photo-meta">
+    <a class="u-url" href="{{ page.url | relative_url }}"><time class="dt-published" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date_to_string }}</time></a>
+    {% if page.instagram_url %}
+      &bull; <a class="u-syndication" rel="syndication" href="{{ page.instagram_url }}">Also on Instagram</a>
+    {% endif %}
+  </p>
+
+  {% comment %}Tag pages are built from posts only, so link just the tags that have one.{% endcomment %}
+  {% if page.tags.size > 0 %}
+    <ul class="photo-tags">
+      {% for tag in page.tags %}
+        <li>
+          {% if site.tags[tag] %}
+            <a class="p-category" href="{{ site.baseurl }}/tag/{{ tag | slugify }}/">{{ tag }}</a>
+          {% else %}
+            <span class="p-category">{{ tag }}</span>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</div>

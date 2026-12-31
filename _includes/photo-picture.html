@@ -1,0 +1,39 @@
+{%- comment -%}
+  Responsive <picture> for one entry of a photo's `images` list, with WebP and
+  JPG sources from assets/photos/<id>/<size>.<ext>.
+
+  Parameters:
+    image  (required) hash with id, width, height, and alt
+    sizes  (optional, default "100vw") the `sizes` attribute
+    class  (optional) class for the <img>
+    lazy   (optional, default true) pass lazy=false for above-the-fold images
+
+  Variants are never upscaled, so a variant is only as wide as the original.
+  A size is listed only if it is wider than the one before it.
+
+  Example:
+    {% include photo-picture.html image=photo_image sizes="50vw" %}
+{%- endcomment -%}
+{%- assign photo_dir = "/assets/photos/" | append: include.image.id | append: "/" | relative_url -%}
+{%- assign photo_sizes = include.sizes | default: "100vw" -%}
+{%- assign photo_variants = "480,960,1440" | split: "," -%}
+{%- assign photo_previous = 0 -%}
+{%- assign webp_srcset = "" -%}
+{%- assign jpg_srcset = "" -%}
+{%- for variant in photo_variants -%}
+  {%- if photo_previous < include.image.width -%}
+    {%- assign variant_width = variant | plus: 0 | at_most: include.image.width -%}
+    {%- unless forloop.first -%}
+      {%- assign webp_srcset = webp_srcset | append: ", " -%}
+      {%- assign jpg_srcset = jpg_srcset | append: ", " -%}
+    {%- endunless -%}
+    {%- assign webp_srcset = webp_srcset | append: photo_dir | append: variant | append: ".webp " | append: variant_width | append: "w" -%}
+    {%- assign jpg_src = photo_dir | append: variant | append: ".jpg" -%}
+    {%- assign jpg_srcset = jpg_srcset | append: jpg_src | append: " " | append: variant_width | append: "w" -%}
+    {%- assign photo_previous = variant_width -%}
+  {%- endif -%}
+{%- endfor -%}
+<picture>
+  <source type="image/webp" srcset="{{ webp_srcset }}" sizes="{{ photo_sizes }}">
+  <img{% if include.class %} class="{{ include.class }}"{% endif %} src="{{ jpg_src }}" srcset="{{ jpg_srcset }}" sizes="{{ photo_sizes }}" alt="{{ include.image.alt | escape }}" width="{{ include.image.width }}" height="{{ include.image.height }}"{% unless include.lazy == false %} loading="lazy" decoding="async"{% endunless %}>
+</picture>

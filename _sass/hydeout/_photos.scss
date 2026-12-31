@@ -1,0 +1,32 @@
+@use "variables" as *;
+
+// Single photo page (_layouts/photo.html)
+
+.photo-figure {
+  margin: 0 0 $section-spacing;
+
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+  }
+}
+
+.photo-meta {
+  color: var(--muted);
+}
+
+.photo-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem .75rem;
+  padding: 0;
+  list-style: none;
+  font-size: .8em;
+
+  li::before {
+    content: "#";
+    color: var(--muted);
+  }
+}

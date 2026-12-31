@@ -260,7 +260,7 @@ The body is the caption with hashtags removed.
   - `_config.yml`: `collections: photos: output: true, permalink: /photos/:name/`, plus a `defaults` entry with `layout: photo`.
   - Document the front matter above in `docs/photos.md`. Add one hand-written sample entry under `_photos/` with an image in `assets/photos/sample/`; T9.8 deletes it.
   - Done when: `bundle exec jekyll build` outputs `/photos/<sample>/index.html`.
-- [ ] **T9.2 Photo page layout** (`_layouts/photo.html`, `_includes/photo-picture.html`, `_sass/hydeout/_photos.scss`)
+- [x] **T9.2 Photo page layout** (`_layouts/photo.html`, `_includes/photo-picture.html`, `_sass/hydeout/_photos.scss`)
   - Loop over `page.images` and render `<picture>` with WebP and JPG `srcset` (480, 960, 1440 widths), with `width`, `height`, and `alt`. Every image after the first gets `loading="lazy" decoding="async"`, as in `_layouts/index.html`.
   - Show the caption, a `<time>` date, tag links, and an "Also on Instagram" link with `class="u-syndication"`. Mark the page up as an h-entry with u-photo.
   - `photo-picture.html` is reused by the grid, the lightbox, and posts (covers T5.2(a)).
