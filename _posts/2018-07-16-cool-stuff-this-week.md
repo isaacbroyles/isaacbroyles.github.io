@@ -16,5 +16,4 @@ Bear with me as I am reintroducing myself to Java at the moment, so some of the 
 * [jekyll-sitemap](https://github.com/jekyll/jekyll-sitemap) - Planning to start using this on my website to auto-generate a compliant sitemap.
 * [hydeout](https://github.com/fongandrew/hydeout) - The theme I'm now using for this site.
 * MacOS bootstrap projects. These projects made it easy for me to bootstrap my new macbook. I took some ideas from these and generated my own reusable boostrap script:
-  * [macOS-boostrap](https://github.com/bignerdranch/macOS-bootstrap)
   * [laptop](https://github.com/thoughtbot/laptop)
