@@ -39,7 +39,7 @@ jobs:
         id: links
         shell: bash
         run: |
-          bundle exec htmlproofer ./_site --checks Links,Images,Scripts --no-enforce-https \
+          bundle exec ruby scripts/check-links.rb ./_site --checks Links,Images,Scripts --no-enforce-https \
             --ignore-urls '/^https:\/\/www\.isaacbroyles\.com/,/^https:\/\/fonts\.(googleapis|gstatic)\.com\/?$/' \
             --ignore-status-codes 403,429,999 \
             2>&1 | tee "$RUNNER_TEMP/link-check.log"

@@ -20,7 +20,7 @@ JEKYLL_ENV=production bundle exec jekyll build && npm run lhci   # Lighthouse sc
 
 `npm run lhci` audits `_site` (run after a production build; set `CHROME_PATH` if Chrome isn't found). `lighthouserc.json` collects 3 mobile runs for `/index.html`, `/2018/07/15/model-mapper.html`, and `/about.html`, and asserts on the median. Errors: Performance ≥ 0.9, Best Practices ≥ 0.95, SEO ≥ 0.95, LCP ≤ 2500 ms, CLS ≤ 0.1, TBT ≤ 200 ms. Warnings: Accessibility = 1 (the `color-contrast` audit still fails), total size ≤ 500 KB and image size ≤ 300 KB per page. Raise `numberOfRuns` to 5 before loosening a threshold if the CI `lighthouse` job gets flaky; the job runs on PRs only and never gates deploys.
 
-`.github/workflows/link-check.yml` checks external links on `master` every Monday (or by manual dispatch) and opens a "Weekly external link check failed" issue, or comments on the open one. Add sites that reject bots to its `--ignore-urls` or `--ignore-status-codes`.
+`.github/workflows/link-check.yml` checks external links on `master` every Monday (or by manual dispatch) and opens a "Weekly external link check failed" issue, or comments on the open one. It runs html-proofer through `scripts/check-links.rb`, which repairs badly encoded pages that would otherwise crash it. Add sites that reject bots to its `--ignore-urls` or `--ignore-status-codes`.
 
 Workflow actions are pinned to full commit SHAs with the release in a trailing comment (`uses: owner/action@<sha> # vX.Y.Z`); pin new ones the same way. Dependabot updates both.
 
