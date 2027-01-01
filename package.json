@@ -2,11 +2,14 @@
   "private": true,
   "scripts": {
     "lint:md": "markdownlint-cli2 \"**/*.md\" \"#vendor\" \"#node_modules\" \"#_site\"",
+    "photos:process": "node scripts/photos/process.mjs",
     "lhci": "lhci collect && node scripts/lhci-scores.mjs && lhci assert"
   },
   "devDependencies": {
     "@lhci/cli": "0.18.0",
-    "markdownlint-cli2": "0.25.0"
+    "exif-reader": "2.0.3",
+    "markdownlint-cli2": "0.25.0",
+    "sharp": "0.35.6"
   },
   "overrides": {
     "re2js": "2.9.1",
