@@ -265,7 +265,7 @@ The body is the caption with hashtags removed.
   - Show the caption, a `<time>` date, tag links, and an "Also on Instagram" link with `class="u-syndication"`. Mark the page up as an h-entry with u-photo.
   - `photo-picture.html` is reused by the grid, the lightbox, and posts (covers T5.2(a)).
   - Done when: the sample page renders in light and dark mode and html-proofer passes.
-- [ ] **T9.3 Image processing script** (`scripts/photos/process.mjs`, `package.json`)
+- [x] **T9.3 Image processing script** (`scripts/photos/process.mjs`, `package.json`)
   - `node scripts/photos/process.mjs <input.jpg> <id>` uses `sharp` (pinned) to write `assets/photos/<id>/{480,960,1440}.{webp,jpg}`, never upscaling. It strips GPS EXIF, keeps Artist and Copyright, and prints `{width,height}` as JSON.
   - Export the function for T9.6(c). Add `npm run photos:process`.
   - Done when: the sample produces six files, each under 300 KB.

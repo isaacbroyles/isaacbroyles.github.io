@@ -12,6 +12,7 @@ Personal blog/site (<https://www.isaacbroyles.com>) built with Jekyll and hosted
 bundle install                 # install Jekyll + plugins (versions pinned by the committed Gemfile.lock)
 bundle exec jekyll serve       # local dev server at http://localhost:4000, output in _site/
 bundle exec jekyll serve --drafts   # also render the posts in _drafts/
+npm run photos:process -- <input.jpg> <id>   # web variants of a photo in assets/photos/<id>/
 bin/new-post "Post Title"      # new draft in _drafts/ with the standard front matter
 bundle exec jekyll build       # one-off build
 JEKYLL_ENV=production bundle exec jekyll build   # build with analytics enabled

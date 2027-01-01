@@ -7,6 +7,14 @@ Each Instagram post has one file in the `_photos` collection, published at `/pho
 - Post: `_photos/YYYY-MM-DD-<shortcode>.md`
 - Images: `assets/photos/<id>/`, one folder per image, where `<id>` matches `images[].id`. Each folder holds `480`, `960`, and `1440` variants as `.webp` and `.jpg`, never upscaled
 
+## Processing images
+
+```sh
+npm run photos:process -- <input.jpg> <id>
+```
+
+`scripts/photos/process.mjs` writes the six files to `assets/photos/<id>/` and prints the largest variant's `{"width":…,"height":…}` for the front matter. A source narrower than 960 or 1440 still gets all six files, at its own width. It applies the EXIF rotation and drops all metadata, including GPS, except `Artist` and `Copyright`. The image library writes those as ASCII, so `©` becomes `(C)` and accents are lost.
+
 ## Front matter
 
 ```yaml
@@ -46,4 +54,4 @@ The body is the caption with the hashtags removed.
 
 ## Sample entry
 
-`_photos/2020-06-06-sample.md` is a hand-written placeholder with one 960px image in `assets/photos/sample/` (so it has no `1440` variants). It sets `sitemap: false`, and the backfill (T9.8) deletes it.
+`_photos/2020-06-06-sample.md` is a hand-written placeholder with one image in `assets/photos/sample/`, made by `process.mjs` from a PC build photo. It sets `sitemap: false`, and the backfill (T9.8) deletes it.
