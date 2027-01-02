@@ -4,7 +4,9 @@
 - title: Blog
   url: /archive/
 - title: Art
-  url: /category/art/
+  url: /art/
+- title: Photos
+  url: /photos/
 - title: Projects
   url: /projects/
 - title: Now

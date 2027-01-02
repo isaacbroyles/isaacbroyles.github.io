@@ -52,6 +52,16 @@ The body is the caption with the hashtags removed.
 
 `_layouts/photo.html` renders each image with `_includes/photo-picture.html`, then the caption, date, Instagram link, and tags, marked up as an [h-entry](https://microformats.org/wiki/h-entry). Tag pages are built from blog posts only, so a tag links to `/tag/<tag>/` only when a post uses it.
 
+## Gallery pages
+
+`_includes/photo-grid.html` renders the filter tabs and a grid of square thumbnails, newest first. The thumbnail is the first image of each post, using only its 480px variant.
+
+| URL | File | Shows |
+| --- | --- | --- |
+| `/photos/` | `photos/index.html` | Everything |
+| `/photos/photography/` | `photos/photography.html` | `account: photos` |
+| `/art/` | `art.html` | `account: art`, plus a link to the art blog posts |
+
 ## Sample entry
 
 `_photos/2020-06-06-sample.md` is a hand-written placeholder with one image in `assets/photos/sample/`, made by `process.mjs` from a PC build photo. It sets `sitemap: false`, and the backfill (T9.8) deletes it.

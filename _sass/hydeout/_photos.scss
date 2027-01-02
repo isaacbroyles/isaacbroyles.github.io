@@ -30,3 +30,42 @@
     color: var(--muted);
   }
 }
+
+// Gallery (_includes/photo-grid.html)
+
+.photo-filters {
+  display: flex;
+  gap: 1.25rem;
+  margin-bottom: $section-spacing;
+
+  a[aria-current] {
+    font-weight: bold;
+    color: var(--heading-color);
+  }
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(45%, 12rem), 1fr));
+  gap: .5rem;
+  padding: 0;
+  list-style: none;
+
+  a {
+    display: block;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 4px;
+  }
+}
+
+// Cancel the space that .content puts between list items.
+.photo-grid li + li {
+  margin-top: 0;
+}

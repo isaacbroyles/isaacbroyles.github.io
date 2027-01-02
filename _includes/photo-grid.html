@@ -1,0 +1,36 @@
+{%- comment -%}
+  Filter tabs and a grid of square thumbnails, newest first, each linking to its
+  photo page. Used by /photos/, /photos/photography/, and /art/.
+
+  Parameters:
+    account  (optional) show only this `account` (photos or art); default all
+{%- endcomment -%}
+<nav class="photo-filters" aria-label="Filter photos">
+  {%- assign photo_tabs = "All|/photos/,Photos|/photos/photography/,Art|/art/" | split: "," -%}
+  {% for tab in photo_tabs %}
+    {%- assign tab_parts = tab | split: "|" %}
+    <a href="{{ tab_parts[1] | relative_url }}"{% if page.url == tab_parts[1] %} aria-current="page"{% endif %}>{{ tab_parts[0] }}</a>
+  {%- endfor %}
+</nav>
+
+{% assign grid_photos = site.photos | sort: "date" | reverse %}
+{% if include.account %}
+  {% assign grid_photos = grid_photos | where: "account", include.account %}
+{% endif %}
+
+{% if grid_photos.size > 0 %}
+  <ul class="photo-grid">
+    {% for photo in grid_photos %}
+      {% assign lazy = true %}
+      {% if forloop.index <= 3 %}{% assign lazy = false %}{% endif %}
+      {% assign cover = photo.images | first %}
+      <li>
+        <a href="{{ photo.url | relative_url }}" aria-label="{{ photo.title | escape }}">
+          {% include photo-picture.html image=cover max=480 sizes="(min-width: 49rem) 13rem, 50vw" lazy=lazy %}
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>Nothing here yet.</p>
+{% endif %}
