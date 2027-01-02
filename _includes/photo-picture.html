@@ -7,6 +7,7 @@
     sizes  (optional, default "100vw") the `sizes` attribute
     class  (optional) class for the <img>
     lazy   (optional, default true) pass lazy=false for above-the-fold images
+    max    (optional, default 1440) largest variant to offer, e.g. 480 for thumbnails
 
   Variants are never upscaled, so a variant is only as wide as the original.
   A size is listed only if it is wider than the one before it.
@@ -18,11 +19,13 @@
 {%- assign photo_sizes = include.sizes | default: "100vw" -%}
 {%- assign photo_variants = "480,960,1440" | split: "," -%}
 {%- assign photo_previous = 0 -%}
+{%- assign photo_max = include.max | default: 1440 -%}
 {%- assign webp_srcset = "" -%}
 {%- assign jpg_srcset = "" -%}
 {%- for variant in photo_variants -%}
-  {%- if photo_previous < include.image.width -%}
-    {%- assign variant_width = variant | plus: 0 | at_most: include.image.width -%}
+  {%- assign variant_size = variant | plus: 0 -%}
+  {%- if photo_previous < include.image.width and variant_size <= photo_max -%}
+    {%- assign variant_width = variant_size | at_most: include.image.width -%}
     {%- unless forloop.first -%}
       {%- assign webp_srcset = webp_srcset | append: ", " -%}
       {%- assign jpg_srcset = jpg_srcset | append: ", " -%}

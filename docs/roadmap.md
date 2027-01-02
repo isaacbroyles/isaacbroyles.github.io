@@ -269,10 +269,11 @@ The body is the caption with hashtags removed.
   - `node scripts/photos/process.mjs <input.jpg> <id>` uses `sharp` (pinned) to write `assets/photos/<id>/{480,960,1440}.{webp,jpg}`, never upscaling. It strips GPS EXIF, keeps Artist and Copyright, and prints `{width,height}` as JSON.
   - Export the function for T9.6(c). Add `npm run photos:process`.
   - Done when: the sample produces six files, each under 300 KB.
-- [ ] **T9.4 `/photos/` gallery** (`photos/index.html`, `_data/nav.yml`; after T9.2)
+- [x] **T9.4 `/photos/` gallery** (`photos/index.html`, `_data/nav.yml`; after T9.2)
   - A responsive CSS grid of square thumbnails, newest first, using `photo-picture.html` at 480px and linking to each photo page.
   - Filter tabs (All / Photos / Art) from `account`. `/art/` is the same page pre-filtered to art; point the "Art" nav entry there and add "Photos".
   - Done when: the grid renders with no layout shift (every image has width and height).
+  - The tabs are links to static pages (`/photos/`, `/photos/photography/`, `/art/`), so filtering needs no JavaScript. `/art/` also links to the art blog posts, and is otherwise empty until T9.8.
 - [ ] **T9.5 Lightbox** (`assets/js/lightbox.js`, no dependencies; after T9.4)
   - A native `<dialog>` that opens from a grid click, with arrow keys, swipe, and Esc. Without JS, links go to the photo page.
   - Done when: it works at desktop and mobile widths, and focus returns to the thumbnail on close.
